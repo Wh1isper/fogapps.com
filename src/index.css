@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-mist-bg: #f5f7f9;
+  --color-mist-surface: #fbfcfd;
+  --color-mist-tint: #eef2f6;
+  --color-mist-border: #dce2e8;
+  --color-mist-border-strong: #c5cfd9;
+
+  --color-ink: #121820;
+  --color-ink-secondary: #475464;
+  --color-ink-muted: #627182;
+  --color-accent: #2c4356;
+
+  --font-sans:
+    'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui,
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono',
+    monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-mist-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-mist-bg);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: #d6e1eb;
+    color: #121820;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.mist-atmosphere {
+  background:
+    radial-gradient(66% 50% at 14% -8%, rgba(176, 194, 212, 0.48), transparent 70%),
+    radial-gradient(56% 44% at 88% 2%, rgba(195, 209, 224, 0.42), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(245, 247, 249, 0) 44%);
+}
+
+.mist-grid {
+  background-image:
+    linear-gradient(to right, rgba(18, 24, 32, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 24, 32, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 68%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 68%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wh1isper — Independent Developer &amp; AI Engineer | fogapps.com</title>
+    <meta
+      name="description"
+      content="Wh1isper is an independent developer and AI engineer building AI applications, agent workflows, full-stack web MVPs, and custom internal business systems."
+    />
+    <meta name="author" content="Wh1isper" />
+    <meta name="theme-color" content="#f5f7f9" />
+    <link rel="canonical" href="https://fogapps.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fogapps.com/" />
+    <meta property="og:site_name" content="fogapps.com" />
+    <meta property="og:title" content="Wh1isper — Independent Developer &amp; AI Engineer" />
+    <meta
+      property="og:description"
+      content="AI applications and agent engineering, full-stack web MVPs, and custom internal business systems. Direct inquiries at hi@fogapps.com."
+    />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Wh1isper — Independent Developer &amp; AI Engineer" />
+    <meta
+      name="twitter:description"
+      content="AI applications and agent engineering, full-stack web MVPs, and custom internal business systems."
+    />
+
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var q = (params.get('lang') || '').trim().toLowerCase();
+          var stored = window.localStorage.getItem('fogapps:lang');
+          var lang = null;
+          if (q === 'zh' || q.startsWith('zh-')) lang = 'zh';
+          else if (q === 'en' || q.startsWith('en-')) lang = 'en';
+          else if (stored === 'zh' || stored === 'en') lang = stored;
+          else {
+            var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            lang = nav.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+          }
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
