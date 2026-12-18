@@ -97,23 +97,24 @@
   box-shadow: 4px 4px 0 #111111;
 }
 
-/* Pixel stamp scene transition */
-@keyframes stamp-pop {
+/* Subtle 1-step pixel uphill nudge for Sisyphus on click */
+@keyframes sisyphus-nudge {
   0% {
-    opacity: 0;
-    transform: translateY(4px) scale(0.98);
+    transform: translate(0, 0);
+  }
+  40% {
+    transform: translate(1px, -0.5px);
   }
   100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate(0, 0);
   }
 }
 
-.stamp-scene {
-  animation: stamp-pop 180ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+.sisyphus-push {
+  animation: sisyphus-nudge 260ms steps(2, end);
 }
 
-/* Staggered card reveal on load / language switch */
+/* Crisp initial load reveal without re-triggering layout shifts on toggle */
 @keyframes card-in {
   0% {
     opacity: 0;
@@ -129,26 +130,9 @@
   animation: card-in 200ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 
-/* Subtle blinking terminal cursor inside pixel console scene */
-@keyframes pixel-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.pixel-cursor {
-  animation: pixel-blink 1.05s steps(1, end) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .stamp-scene,
-  .card-reveal,
-  .pixel-cursor {
+  .sisyphus-push,
+  .card-reveal {
     animation: none !important;
   }
 

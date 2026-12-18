@@ -9,18 +9,16 @@ import {
   PixelCardSystems,
   PixelCardWeb,
   PixelFogEmblem,
-  StampSceneFog,
   StampSceneSisyphus,
-  StampSceneTerminal,
 } from './components/Icons';
 import {
+  CAMUS_QUOTE,
   CONTACT_EMAIL,
   CONTACT_EMAIL_HREF,
   DOMAIN_DISPLAY,
   GITHUB_URL,
   SITE_COPY,
   type CapabilityId,
-  type StampSceneId,
 } from './i18n/content';
 import {
   persistLocale,
@@ -74,18 +72,6 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
   }
 }
 
-function renderStampScene(id: StampSceneId) {
-  const cls = 'h-full w-full block';
-  switch (id) {
-    case 'fog':
-      return <StampSceneFog className={cls} />;
-    case 'sisyphus':
-      return <StampSceneSisyphus className={cls} />;
-    case 'stack':
-      return <StampSceneTerminal className={cls} />;
-  }
-}
-
 function getCardAccent(id: CapabilityId): { bg: string; icon: ReactNode } {
   switch (id) {
     case 'ai':
@@ -111,11 +97,11 @@ export default function App() {
   const [copied, setCopied] = useState(false);
   const [copyStatusMessage, setCopyStatusMessage] = useState('');
   const [szTime, setSzTime] = useState<string>(formatShenzhenTime);
-  const [sceneIndex, setSceneIndex] = useState(0);
+  const [pushing, setPushing] = useState(false);
 
   const copyTimerRef = useRef<number | null>(null);
+  const pushTimerRef = useRef<number | null>(null);
   const copy = SITE_COPY[locale];
-  const activeScene = copy.stamp.scenes[sceneIndex];
 
   useEffect(() => {
     syncDocumentMeta(copy.htmlLang, copy.title, copy.description);
@@ -132,6 +118,9 @@ export default function App() {
     return () => {
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
+      }
+      if (pushTimerRef.current !== null) {
+        window.clearTimeout(pushTimerRef.current);
       }
     };
   }, []);
@@ -163,8 +152,17 @@ export default function App() {
     }
   }
 
-  function handleNextScene() {
-    setSceneIndex((prev) => (prev + 1) % copy.stamp.scenes.length);
+  function handleSisyphusNudge() {
+    if (pushTimerRef.current !== null) {
+      window.clearTimeout(pushTimerRef.current);
+    }
+    setPushing(false);
+    window.requestAnimationFrame(() => {
+      setPushing(true);
+      pushTimerRef.current = window.setTimeout(() => {
+        setPushing(false);
+      }, 280);
+    });
   }
 
   return (
@@ -197,9 +195,13 @@ export default function App() {
           </a>
 
           <div className="flex shrink-0 items-center gap-2.5">
-            <div className="hidden items-center gap-1.5 border-2 border-ink bg-white px-2.5 py-1 font-mono text-[11px] font-bold text-ink shadow-[2px_2px_0_#111111] sm:inline-flex">
-              <span aria-hidden="true" className="h-2 w-2 bg-[#16A34A]" />
-              <span>
+            {/* Fixed-width city/time pill prevents horizontal jump between EN and ZH */}
+            <div
+              data-testid="clock-pill"
+              className="hidden h-[30px] w-[144px] items-center justify-center gap-1.5 border-2 border-ink bg-white font-mono text-[11px] font-bold text-ink shadow-[2px_2px_0_#111111] sm:inline-flex"
+            >
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-[#16A34A]" />
+              <span className="whitespace-nowrap">
                 {copy.nav.cityLabel} {szTime}
               </span>
             </div>
@@ -207,13 +209,13 @@ export default function App() {
             <div
               role="group"
               aria-label={copy.nav.languageGroupLabel}
-              className="inline-flex border-2 border-ink bg-white text-xs font-bold shadow-[2px_2px_0_#111111]"
+              className="inline-flex h-[30px] border-2 border-ink bg-white text-xs font-bold shadow-[2px_2px_0_#111111]"
             >
               <button
                 type="button"
                 onClick={() => handleLocaleChange('en')}
                 aria-pressed={locale === 'en'}
-                className={`cursor-pointer px-2.5 py-1 transition-colors ${
+                className={`flex w-[42px] cursor-pointer items-center justify-center transition-colors ${
                   locale === 'en'
                     ? 'bg-ink text-white'
                     : 'text-ink hover:bg-mint/45'
@@ -225,7 +227,7 @@ export default function App() {
                 type="button"
                 onClick={() => handleLocaleChange('zh')}
                 aria-pressed={locale === 'zh'}
-                className={`cursor-pointer border-l-2 border-ink px-2.5 py-1 transition-colors ${
+                className={`flex w-[42px] cursor-pointer items-center justify-center border-l-2 border-ink transition-colors ${
                   locale === 'zh'
                     ? 'bg-ink text-white'
                     : 'text-ink hover:bg-mint/45'
@@ -243,18 +245,19 @@ export default function App() {
         id="main-content"
         className="mx-auto flex w-full max-w-[960px] flex-1 flex-col justify-center gap-5 px-5 py-7 sm:px-8 sm:py-9"
       >
-        {/* Block 1: Main Hero Identity Bento Card */}
+        {/* Block 1: Main Hero Identity Bento Card (fixed desktop height eliminates EN<->ZH shift) */}
         <section
           id="top"
+          data-testid="hero-card"
           aria-labelledby="hero-heading"
-          className="neo-hero-card bg-white p-6 sm:p-8 lg:p-9"
+          className="neo-hero-card flex items-center bg-white p-6 sm:p-8 lg:p-9 md:min-h-[324px]"
         >
-          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-8">
+          <div className="grid w-full grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-8">
             {/* Left ~66%: Human Greeting, Bio, Electric Mint Email + White GitHub */}
             <div className="md:col-span-7 lg:col-span-8">
               <h1
                 id="hero-heading"
-                className="text-[1.75rem] leading-[1.2] font-black tracking-[-0.03em] text-ink sm:text-[2.125rem] lg:text-[2.25rem]"
+                className="text-[1.6875rem] leading-[1.24] font-black tracking-[-0.03em] text-ink sm:text-[2.0625rem] lg:text-[2.1875rem] md:min-h-[88px]"
               >
                 <span className="block">{copy.hero.headlineLine1}</span>
                 <span className="mt-0.5 block text-ink-muted">
@@ -262,16 +265,16 @@ export default function App() {
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-[34rem] text-[15px] leading-[1.72] text-ink-muted sm:text-[15.5px]">
+              <p className="mt-4 max-w-[34rem] text-[15px] leading-[1.72] text-ink-muted sm:text-[15.5px] md:min-h-[82px]">
                 {copy.hero.bio}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                {/* Primary Electric Mint Split Control: mailto + Copy */}
-                <div className="neo-btn inline-flex items-stretch bg-mint text-sm font-bold text-ink">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {/* Primary Electric Mint Split Control: mailto + fixed-width Copy */}
+                <div className="neo-btn inline-flex h-[44px] items-stretch bg-mint text-sm font-bold text-ink">
                   <a
                     href={CONTACT_EMAIL_HREF}
-                    className="inline-flex items-center gap-2 px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-mint-hover focus-visible:outline-offset-[-4px]"
+                    className="inline-flex items-center gap-2 px-3.5 text-ink no-underline transition-colors hover:bg-mint-hover focus-visible:outline-offset-[-4px]"
                   >
                     <MailIcon className="h-4 w-4 shrink-0" />
                     <span className="font-mono text-[13px] font-bold">
@@ -280,9 +283,10 @@ export default function App() {
                   </a>
                   <button
                     type="button"
+                    data-testid="copy-btn"
                     onClick={handleCopyEmail}
                     aria-label={copy.hero.copyAriaLabel}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 border-l-2 border-ink px-3 py-2.5 text-xs font-bold transition-colors focus-visible:outline-offset-[-4px] ${
+                    className={`inline-flex w-[96px] cursor-pointer items-center justify-center gap-1.5 border-l-2 border-ink text-xs font-bold transition-colors focus-visible:outline-offset-[-4px] ${
                       copied
                         ? 'bg-sky text-ink'
                         : 'bg-mint text-ink hover:bg-mint-hover'
@@ -304,7 +308,7 @@ export default function App() {
                   href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="neo-btn inline-flex items-center gap-2 bg-white px-4 py-2.5 text-sm font-bold text-ink no-underline hover:bg-mist-panel"
+                  className="neo-btn inline-flex h-[44px] items-center gap-2 bg-white px-4 text-sm font-bold text-ink no-underline hover:bg-mist-panel"
                 >
                   <GitHubIcon className="h-4 w-4 shrink-0" />
                   <span>{copy.hero.githubButton}</span>
@@ -313,78 +317,43 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right ~34%: Original Interactive 8-bit Pixel Stamp Console */}
+            {/* Right ~34%: Single Clean Pixel Sisyphus Frame (CAMUS) */}
             <div className="md:col-span-5 lg:col-span-4">
-              <div className="neo-stamp-shell mx-auto max-w-[300px] bg-mist-panel md:ml-auto md:mr-0">
-                {/* Stamp Top Meta Strip */}
+              <div className="neo-stamp-shell mx-auto max-w-[292px] bg-mist-panel md:ml-auto md:mr-0">
                 <div className="flex items-center justify-between border-b-2 border-ink bg-white px-3 py-1.5 font-mono text-[11px] font-bold text-ink">
-                  <span>
-                    0{sceneIndex + 1}/0{copy.stamp.scenes.length} ·{' '}
-                    {activeScene.code}
-                  </span>
-                  <div
-                    aria-hidden="true"
-                    className="flex items-center gap-1"
-                  >
-                    {copy.stamp.scenes.map((scene, idx) => (
-                      <span
-                        key={scene.id}
-                        className={`h-2 w-2 border-[1.5px] border-ink ${
-                          idx === sceneIndex ? 'bg-ink' : 'bg-white'
-                        }`}
-                      />
-                    ))}
+                  <span>CAMUS</span>
+                  <div aria-hidden="true" className="flex items-center gap-1">
+                    <span className="h-2 w-2 bg-ink" />
+                    <span className="h-2 w-2 border-[1.5px] border-ink bg-white" />
+                    <span className="h-2 w-2 border-[1.5px] border-ink bg-white" />
                   </div>
                 </div>
 
-                {/* Clickable 24x16 Pixel Art Viewport */}
                 <button
                   type="button"
-                  onClick={handleNextScene}
-                  aria-label={copy.stamp.cycleAriaLabel}
-                  className="group block w-full cursor-pointer overflow-hidden bg-white p-0 text-left focus-visible:outline-offset-[-3px]"
+                  onClick={handleSisyphusNudge}
+                  aria-label={copy.hero.stampAriaLabel}
+                  className="block w-full cursor-pointer overflow-hidden bg-white p-0 text-left focus-visible:outline-offset-[-3px]"
                 >
-                  <div
-                    key={activeScene.id}
-                    className="stamp-scene aspect-[3/2] w-full"
-                  >
-                    {renderStampScene(activeScene.id)}
+                  <div className="aspect-[3/2] w-full">
+                    <StampSceneSisyphus
+                      pushing={pushing}
+                      className="block h-full w-full"
+                    />
                   </div>
                 </button>
 
-                {/* Stamp Caption + Tactile Cycle Action */}
-                <div className="flex items-end justify-between gap-2.5 border-t-2 border-ink bg-white px-3 py-2.5">
-                  <div className="min-h-[2.625rem] min-w-0 flex-1">
-                    <p
-                      className={`text-xs leading-[1.45] font-bold text-ink ${
-                        activeScene.id === 'sisyphus'
-                          ? 'font-serif italic'
-                          : ''
-                      }`}
-                    >
-                      {activeScene.caption}
-                    </p>
-                    {activeScene.subline && (
-                      <p className="mt-0.5 font-mono text-[11px] text-ink-muted">
-                        {activeScene.subline}
-                      </p>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleNextScene}
-                    className="shrink-0 cursor-pointer border-[1.5px] border-ink bg-mist-panel px-2 py-1 font-mono text-[11px] font-bold text-ink shadow-[2px_2px_0_#111111] transition-transform duration-100 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-mint/60 active:translate-x-0.5 active:translate-y-0.5"
-                  >
-                    {copy.stamp.nextButton}
-                  </button>
+                <div className="border-t-2 border-ink bg-white px-3 py-2.5 text-center">
+                  <p className="font-serif text-[12.5px] italic font-bold text-ink">
+                    &ldquo;{CAMUS_QUOTE}&rdquo;
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Block 2: 3-Column Capability Cartridge Cards */}
+        {/* Block 2: 3-Column Capability Cartridge Cards (uniform fixed desktop height) */}
         <section
           aria-label={copy.capabilities.regionLabel}
           className="grid grid-cols-1 gap-5 md:grid-cols-3"
@@ -393,12 +362,13 @@ export default function App() {
             const accent = getCardAccent(item.id);
             return (
               <article
-                key={`${locale}-${item.id}`}
+                key={item.id}
+                data-testid={`cap-card-${item.id}`}
                 style={{ animationDelay: `${idx * 55}ms` }}
-                className="neo-bento-card card-reveal flex flex-col bg-white"
+                className="neo-bento-card card-reveal flex flex-col bg-white md:min-h-[184px]"
               >
                 <div
-                  className={`flex h-9 items-center justify-between border-b-2 border-ink px-4 ${accent.bg}`}
+                  className={`flex h-9 shrink-0 items-center justify-between border-b-2 border-ink px-4 ${accent.bg}`}
                 >
                   <span className="inline-flex items-center gap-2 text-ink">
                     {accent.icon}
@@ -409,7 +379,7 @@ export default function App() {
                 </div>
 
                 <div className="flex-1 p-5">
-                  <h2 className="text-[15.5px] font-extrabold tracking-[-0.015em] text-ink">
+                  <h2 className="text-[15.5px] leading-6 font-extrabold tracking-[-0.015em] text-ink">
                     {item.title}
                   </h2>
                   <p className="mt-2 text-[13.5px] leading-[1.65] text-ink-muted">
@@ -423,8 +393,8 @@ export default function App() {
       </main>
 
       {/* Block 3: Minimal Grounded Footer */}
-      <footer className="w-full pb-5 pt-2 sm:pb-6">
-        <div className="mx-auto flex max-w-[960px] flex-col items-start justify-between gap-2 px-5 font-mono text-xs text-ink-subtle sm:flex-row sm:items-center sm:px-8">
+      <footer className="w-full pt-2 pb-5 sm:pb-6">
+        <div className="mx-auto flex max-w-[960px] flex-col items-start justify-between gap-2 px-5 font-mono text-xs leading-5 text-ink-subtle sm:flex-row sm:items-center sm:px-8">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="font-bold text-ink">
               Wh1isper · {DOMAIN_DISPLAY}
