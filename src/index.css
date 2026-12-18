@@ -1,13 +1,16 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-cream: #fffbf2;
-  --color-sun: #ffd633;
-  --color-pink: #ff78a4;
-  --color-pink-hover: #ff6497;
+  --color-mist: #f2f4f1;
+  --color-mist-panel: #f7f9f6;
+  --color-mint: #6ee7b7;
+  --color-mint-hover: #53e2a7;
+  --color-sky: #7dd3fc;
+  --color-tangerine: #ffb067;
+  --color-lavender: #c4b5fd;
   --color-ink: #111111;
-  --color-ink-muted: #525049;
-  --color-ink-subtle: #78756c;
+  --color-ink-muted: #4b524d;
+  --color-ink-subtle: #6e7570;
 
   --font-sans:
     'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui,
@@ -19,7 +22,7 @@
 
 @layer base {
   html {
-    background-color: var(--color-cream);
+    background-color: var(--color-mist);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -30,12 +33,12 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--color-cream);
+    background-color: var(--color-mist);
     color: var(--color-ink);
   }
 
   ::selection {
-    background-color: var(--color-sun);
+    background-color: var(--color-mint);
     color: var(--color-ink);
   }
 
@@ -45,7 +48,13 @@
   }
 }
 
-/* Tactile Neo-Brutalist mechanical press physics */
+.dot-grid-canvas {
+  background-color: var(--color-mist);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Tactile Neo-Brutalist buttons & bento cards */
 .neo-btn {
   border: 2px solid #111111;
   box-shadow: 3px 3px 0 #111111;
@@ -65,32 +74,47 @@
   box-shadow: 1px 1px 0 #111111;
 }
 
-.neo-btn-sm {
-  border: 2px solid #111111;
-  box-shadow: 2px 2px 0 #111111;
-  transition:
-    transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 120ms ease;
-}
-
-.neo-btn-sm:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 #111111;
-}
-
-.neo-btn-sm:active {
-  transform: translate(1.5px, 1.5px);
-  box-shadow: 0.5px 0.5px 0 #111111;
-}
-
-.neo-window {
+.neo-hero-card {
   border: 2.5px solid #111111;
-  box-shadow: 5px 5px 0 #111111;
+  box-shadow: 6px 6px 0 #111111;
 }
 
-/* Crisp staggered entrance for retro-window messages */
-@keyframes feed-pop {
+.neo-bento-card {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  transition:
+    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.neo-bento-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #111111;
+}
+
+.neo-stamp-shell {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+/* Pixel stamp scene transition */
+@keyframes stamp-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stamp-scene {
+  animation: stamp-pop 180ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+/* Staggered card reveal on load / language switch */
+@keyframes card-in {
   0% {
     opacity: 0;
     transform: translateY(6px);
@@ -101,87 +125,11 @@
   }
 }
 
-.feed-item {
-  animation: feed-pop 220ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+.card-reveal {
+  animation: card-in 200ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 
-/* Subtle idle pixel float + tactile click bounce */
-@keyframes sticker-float-a {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(-7deg);
-  }
-  50% {
-    transform: translateY(-3px) rotate(-5deg);
-  }
-}
-
-@keyframes sticker-float-b {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(-5deg);
-  }
-  50% {
-    transform: translateY(-2.5px) rotate(-7deg);
-  }
-}
-
-@keyframes sticker-float-c {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(8deg);
-  }
-  50% {
-    transform: translateY(-3px) rotate(6deg);
-  }
-}
-
-@keyframes sticker-boop {
-  0% {
-    transform: scale(1) rotate(0deg);
-  }
-  35% {
-    transform: scale(1.14) rotate(-6deg);
-  }
-  70% {
-    transform: scale(0.95) rotate(3deg);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-.sticker-a {
-  animation: sticker-float-a 4.8s ease-in-out infinite;
-}
-
-.sticker-b {
-  animation: sticker-float-b 5.4s ease-in-out infinite;
-}
-
-.sticker-c {
-  animation: sticker-float-c 5.1s ease-in-out infinite;
-}
-
-.sticker-boop {
-  animation: sticker-boop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
-}
-
-@keyframes bubble-in {
-  0% {
-    opacity: 0;
-    transform: translateY(4px) scale(0.96);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.bubble-pop {
-  animation: bubble-in 150ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
-}
-
+/* Subtle blinking terminal cursor inside pixel console scene */
 @keyframes pixel-blink {
   0%,
   49% {
@@ -197,42 +145,20 @@
   animation: pixel-blink 1.05s steps(1, end) infinite;
 }
 
-.sticker-art {
-  box-shadow: 3px 3px 0 #111111;
-  transition:
-    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.group:hover .sticker-art {
-  transform: scale(1.08) translate(-1px, -1px);
-  box-shadow: 4px 4px 0 #111111;
-}
-
-.group:active .sticker-art {
-  transform: scale(0.96) translate(1px, 1px);
-  box-shadow: 1.5px 1.5px 0 #111111;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .feed-item,
-  .sticker-a,
-  .sticker-b,
-  .sticker-c,
-  .sticker-boop,
-  .bubble-pop,
+  .stamp-scene,
+  .card-reveal,
   .pixel-cursor {
     animation: none !important;
   }
 
   .neo-btn,
-  .neo-btn-sm,
-  .sticker-art {
+  .neo-bento-card {
     transition: none !important;
   }
 
-  .group:hover .sticker-art,
-  .group:active .sticker-art {
+  .neo-bento-card:hover {
     transform: none !important;
+    box-shadow: 4px 4px 0 #111111 !important;
   }
 }
