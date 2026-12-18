@@ -76,7 +76,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: 'Wh1isper · AI Engineer & Indie Dev',
-      headlineLines: ['Ship real AI', '& web software,', 'solo.'],
+      headlineLines: ['AI & web', 'software,', 'shipped solo.'],
       bioLine1: 'Independent AI & full-stack engineer in Shenzhen.',
       bioLine2: 'No portfolio deck. Read the code on GitHub.',
       copyButton: 'Copy',
@@ -154,7 +154,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: 'Wh1isper · 独立开发者 & AI 工程师',
-      headlineLines: ['AI 与全栈，', '把靠谱软件', '独立交付。'],
+      headlineLines: ['AI 与全栈，', '从想法到上线，', '独立交付。'],
       bioLine1: '坐标深圳，专注 Python 与 TypeScript 工程交付。',
       bioLine2: '不摆作品集，直接去 GitHub 看真实代码。',
       copyButton: '复制',
@@ -185,7 +185,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
           id: 'systems',
           author: '内部业务系统',
           tag: '03',
-          body: '贴合团队真实流程定制后台、看板与自动化工具，把繁琐流转直接跑顺。',
+          body: '按团队真实流程定制后台、看板与自动化工具，把繁琐流转跑顺。',
         },
       ],
       closerAuthor: 'Wh1isper',

@@ -367,11 +367,11 @@ export default function App() {
                   onClick={() => handleStickerClick('fog')}
                   aria-label={copy.stickers.fog.ariaLabel}
                   aria-expanded={activeSticker === 'fog'}
-                  className={`cursor-pointer p-0 focus-visible:outline-offset-4 ${
+                  className={`group cursor-pointer p-0 focus-visible:outline-offset-4 ${
                     boopedSticker === 'fog' ? 'sticker-boop' : 'sticker-a'
                   }`}
                 >
-                  <StickerFogCloud className="h-11 w-11 shadow-[3px_3px_0_#111111] sm:h-12 sm:w-12" />
+                  <StickerFogCloud className="sticker-art h-11 w-11 sm:h-12 sm:w-12" />
                 </button>
 
                 {activeSticker === 'fog' && (
@@ -516,11 +516,11 @@ export default function App() {
                   onClick={() => handleStickerClick('sisyphus')}
                   aria-label={copy.stickers.sisyphus.ariaLabel}
                   aria-expanded={activeSticker === 'sisyphus'}
-                  className={`cursor-pointer p-0 focus-visible:outline-offset-4 ${
+                  className={`group cursor-pointer p-0 focus-visible:outline-offset-4 ${
                     boopedSticker === 'sisyphus' ? 'sticker-boop' : 'sticker-b'
                   }`}
                 >
-                  <StickerSisyphus className="h-11 w-11 shadow-[3px_3px_0_#111111] sm:h-12 sm:w-12" />
+                  <StickerSisyphus className="sticker-art h-11 w-11 sm:h-12 sm:w-12" />
                 </button>
 
                 {activeSticker === 'sisyphus' && (
@@ -545,11 +545,11 @@ export default function App() {
                   onClick={() => handleStickerClick('terminal')}
                   aria-label={copy.stickers.terminal.ariaLabel}
                   aria-expanded={activeSticker === 'terminal'}
-                  className={`cursor-pointer p-0 focus-visible:outline-offset-4 ${
+                  className={`group cursor-pointer p-0 focus-visible:outline-offset-4 ${
                     boopedSticker === 'terminal' ? 'sticker-boop' : 'sticker-c'
                   }`}
                 >
-                  <StickerTerminalSpark className="h-11 w-11 shadow-[3px_3px_0_#111111] sm:h-12 sm:w-12" />
+                  <StickerTerminalSpark className="sticker-art h-11 w-11 sm:h-12 sm:w-12" />
                 </button>
 
                 {activeSticker === 'terminal' && (
