@@ -1,19 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowUpRightIcon,
+  ArrowRightIcon,
   CheckIcon,
   CopyIcon,
-  FogMark,
   GitHubIcon,
   MailIcon,
+  PixelAvatarBot,
+  PixelAvatarSystem,
+  PixelAvatarWeb,
+  PixelAvatarWh1isper,
+  PixelCloudLogo,
+  StickerFogCloud,
+  StickerSisyphus,
+  StickerTerminalSpark,
 } from './components/Icons';
 import {
   CONTACT_EMAIL,
   CONTACT_EMAIL_HREF,
   DOMAIN_DISPLAY,
-  GITHUB_DISPLAY,
   GITHUB_URL,
   SITE_COPY,
+  type FeedEntry,
+  type StickerId,
 } from './i18n/content';
 import {
   persistLocale,
@@ -22,13 +30,26 @@ import {
   type Locale,
 } from './i18n/locale';
 
+function formatShenzhenTime(): string {
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Shanghai',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    return 'UTC+8';
+  }
+}
+
 async function copyTextToClipboard(text: string): Promise<boolean> {
   if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      // Fall through to legacy textarea copy fallback
+      // Fallback for non-secure contexts
     }
   }
 
@@ -54,11 +75,29 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
   }
 }
 
+function renderEntryAvatar(id: FeedEntry['id']) {
+  const cls = 'h-7 w-7 shrink-0';
+  switch (id) {
+    case 'ai':
+      return <PixelAvatarBot className={cls} />;
+    case 'web':
+      return <PixelAvatarWeb className={cls} />;
+    case 'systems':
+      return <PixelAvatarSystem className={cls} />;
+  }
+}
+
 export default function App() {
   const [locale, setLocale] = useState<Locale>(resolveInitialLocale);
   const [copied, setCopied] = useState(false);
   const [copyStatusMessage, setCopyStatusMessage] = useState('');
+  const [szTime, setSzTime] = useState<string>(formatShenzhenTime);
+  const [activeSticker, setActiveSticker] = useState<StickerId | null>(null);
+  const [boopedSticker, setBoopedSticker] = useState<StickerId | null>(null);
+
   const copyTimerRef = useRef<number | null>(null);
+  const boopTimerRef = useRef<number | null>(null);
+  const windowAreaRef = useRef<HTMLDivElement | null>(null);
 
   const copy = SITE_COPY[locale];
 
@@ -67,9 +106,44 @@ export default function App() {
   }, [copy.htmlLang, copy.title, copy.description]);
 
   useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setSzTime(formatShenzhenTime());
+    }, 30_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setActiveSticker(null);
+      }
+    }
+
+    function handlePointerDown(event: MouseEvent) {
+      if (
+        windowAreaRef.current &&
+        event.target instanceof Node &&
+        !windowAreaRef.current.contains(event.target)
+      ) {
+        setActiveSticker(null);
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+    };
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
+      }
+      if (boopTimerRef.current !== null) {
+        window.clearTimeout(boopTimerRef.current);
       }
     };
   }, []);
@@ -101,393 +175,417 @@ export default function App() {
     }
   }
 
-  return (
-    <div className="relative min-h-screen overflow-x-clip bg-mist-bg text-ink">
-      {/* Subtle atmospheric mist canvas */}
-      <div
-        aria-hidden="true"
-        className="mist-atmosphere pointer-events-none fixed inset-0 -z-20"
-      />
-      <div
-        aria-hidden="true"
-        className="mist-grid pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px]"
-      />
+  function handleStickerClick(id: StickerId) {
+    setActiveSticker((prev) => (prev === id ? null : id));
+    setBoopedSticker(id);
 
+    if (boopTimerRef.current !== null) {
+      window.clearTimeout(boopTimerRef.current);
+    }
+    boopTimerRef.current = window.setTimeout(() => {
+      setBoopedSticker(null);
+    }, 280);
+  }
+
+  return (
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-cream text-ink">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3.5 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:border-2 focus:border-ink focus:bg-sun focus:px-3 focus:py-1.5 focus:text-sm focus:font-bold focus:text-ink"
       >
         {copy.nav.skipToContent}
       </a>
 
-      {/* Accessible status announcements for clipboard feedback */}
       <span className="sr-only" role="status" aria-live="polite">
         {copyStatusMessage}
       </span>
 
-      {/* Top navigation bar */}
-      <header className="sticky top-0 z-30 border-b border-mist-border/80 bg-mist-bg/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[960px] items-center justify-between px-5 sm:px-8">
+      {/* Top Sunshine Yellow Navigation Bar */}
+      <header className="w-full border-b-2 border-ink bg-sun">
+        <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-3 px-4 sm:h-[60px] sm:px-8">
           <a
             href="#top"
-            className="group inline-flex items-center gap-2.5 rounded-md py-1 text-ink no-underline"
+            className="inline-flex min-w-0 items-center gap-2.5 text-ink no-underline"
           >
-            <FogMark className="h-7 w-7 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
-            <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
-              {copy.hero.name}
+            <PixelCloudLogo className="h-7 w-7 shrink-0" />
+            <span className="text-base font-black tracking-[-0.03em] text-ink sm:text-lg">
+              Wh1isper
             </span>
-            <span
-              aria-hidden="true"
-              className="hidden text-mist-border-strong sm:inline"
-            >
-              /
-            </span>
-            <span className="hidden font-mono text-xs tracking-tight text-ink-muted sm:inline">
+            <span className="hidden border-[1.5px] border-ink bg-cream px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink sm:inline-block">
               {DOMAIN_DISPLAY}
             </span>
           </a>
 
-          <div
-            role="group"
-            aria-label={copy.nav.languageGroupLabel}
-            className="inline-flex items-center rounded-lg border border-mist-border bg-white/80 p-0.5 text-xs font-medium shadow-[0_1px_2px_rgba(18,24,32,0.03)]"
+          <nav
+            aria-label="Primary"
+            className="flex shrink-0 items-center gap-2 sm:gap-2.5"
           >
-            <button
-              type="button"
-              onClick={() => handleLocaleChange('en')}
-              aria-pressed={locale === 'en'}
-              className={`cursor-pointer rounded-md px-2.5 py-1 transition-colors ${
-                locale === 'en'
-                  ? 'bg-ink text-white'
-                  : 'text-ink-secondary hover:text-ink'
-              }`}
+            <div
+              role="group"
+              aria-label={copy.nav.languageGroupLabel}
+              className="inline-flex border-2 border-ink bg-cream text-xs font-bold shadow-[2px_2px_0_#111111]"
             >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLocaleChange('zh')}
-              aria-pressed={locale === 'zh'}
-              className={`cursor-pointer rounded-md px-2.5 py-1 transition-colors ${
-                locale === 'zh'
-                  ? 'bg-ink text-white'
-                  : 'text-ink-secondary hover:text-ink'
-              }`}
-            >
-              中文
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main
-        id="main-content"
-        className="mx-auto max-w-[960px] px-5 sm:px-8"
-      >
-        {/* Hero */}
-        <section
-          id="top"
-          className="pt-14 pb-16 sm:pt-24 sm:pb-20"
-          aria-labelledby="hero-heading"
-        >
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-mist-border bg-white/75 px-3.5 py-1.5 backdrop-blur-sm">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-accent"
-            />
-            <span className="font-mono text-xs tracking-tight text-ink-secondary">
-              {copy.hero.role}
-            </span>
-          </div>
-
-          <h1
-            id="hero-heading"
-            className="mt-7 text-4xl font-semibold tracking-[-0.035em] text-ink sm:text-[3.25rem] sm:leading-[1.08]"
-          >
-            {copy.hero.name}
-          </h1>
-
-          <p className="mt-5 max-w-[40rem] text-lg leading-[1.65] font-normal tracking-[-0.01em] text-ink-secondary sm:text-[1.25rem]">
-            {copy.hero.lead}
-          </p>
-
-          <p className="mt-4 max-w-[38rem] text-sm leading-[1.75] text-ink-muted sm:text-[0.9375rem]">
-            {copy.hero.note}
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a
-              href={CONTACT_EMAIL_HREF}
-              className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(18,24,32,0.12)] transition-colors hover:bg-[#232f3d]"
-            >
-              <MailIcon className="h-4 w-4 shrink-0" />
-              <span>{copy.hero.emailCta}</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${
-                copied
-                  ? 'border-accent/40 bg-mist-tint text-accent'
-                  : 'border-mist-border bg-white/85 text-ink hover:border-mist-border-strong hover:bg-white'
-              }`}
-            >
-              {copied ? (
-                <CheckIcon className="h-4 w-4 shrink-0" />
-              ) : (
-                <CopyIcon className="h-4 w-4 shrink-0 text-ink-muted" />
-              )}
-              <span>{copied ? copy.hero.copied : copy.hero.copyEmail}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => handleLocaleChange('en')}
+                aria-pressed={locale === 'en'}
+                className={`cursor-pointer px-2 py-1 transition-colors ${
+                  locale === 'en'
+                    ? 'bg-ink text-cream'
+                    : 'text-ink hover:bg-sun/60'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => handleLocaleChange('zh')}
+                aria-pressed={locale === 'zh'}
+                className={`cursor-pointer border-l-2 border-ink px-2 py-1 transition-colors ${
+                  locale === 'zh'
+                    ? 'bg-ink text-cream'
+                    : 'text-ink hover:bg-sun/60'
+                }`}
+              >
+                中文
+              </button>
+            </div>
 
             <a
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-mist-border bg-white/65 px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:border-mist-border-strong hover:bg-white hover:text-ink"
+              className="neo-btn-sm hidden items-center gap-1.5 bg-white px-3 py-1 text-xs font-bold text-ink no-underline sm:inline-flex"
             >
-              <GitHubIcon className="h-4 w-4 shrink-0" />
-              <span>{copy.hero.githubCta}</span>
-              <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
+              <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>{copy.nav.githubButton}</span>
             </a>
-          </div>
-        </section>
 
-        {/* Section 01: Three collaboration areas */}
-        <section
-          id="focus"
-          aria-labelledby="services-heading"
-          className="border-t border-mist-border py-14 sm:py-20"
-        >
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
-              {copy.services.index} — {copy.services.label}
-            </p>
-            <h2
-              id="services-heading"
-              className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-ink sm:text-[1.75rem]"
+            <a
+              href={CONTACT_EMAIL_HREF}
+              className="neo-btn-sm inline-flex items-center gap-1.5 bg-pink px-2.5 py-1 text-xs font-bold text-ink no-underline hover:bg-pink-hover sm:px-3"
             >
-              {copy.services.heading}
-            </h2>
-            <p className="mt-3 text-sm leading-[1.75] text-ink-secondary sm:text-[0.9375rem]">
-              {copy.services.intro}
-            </p>
-          </div>
+              <MailIcon className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden md:inline">{copy.nav.emailButton}</span>
+              <span className="md:hidden">
+                {locale === 'zh' ? '邮件' : 'Email'}
+              </span>
+            </a>
+          </nav>
+        </div>
+      </header>
 
-          <div className="mt-9 grid grid-cols-1 divide-y divide-mist-border overflow-hidden rounded-xl border border-mist-border bg-white/75 backdrop-blur-sm md:grid-cols-3 md:divide-x md:divide-y-0">
-            {copy.services.items.map((item) => (
-              <article
-                key={item.index}
-                className="flex flex-col justify-between p-6 transition-colors hover:bg-white/95 sm:p-7"
-              >
-                <div>
-                  <span className="font-mono text-xs tracking-wider text-ink-muted">
-                    {item.index}
-                  </span>
-                  <h3 className="mt-4 text-base font-semibold leading-snug tracking-[-0.015em] text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-[1.7] text-ink-secondary">
-                    {item.summary}
-                  </p>
-                </div>
-
-                <ul className="mt-6 flex flex-wrap gap-1.5 border-t border-mist-border/75 pt-4">
-                  {item.capabilities.map((capability) => (
-                    <li
-                      key={capability}
-                      className="rounded-md border border-mist-border/90 bg-mist-bg/85 px-2 py-0.5 font-mono text-[11px] text-ink-muted"
-                    >
-                      {capability}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Section 02: GitHub code funnel (no portfolio showcase) */}
+      {/* Main Single-Viewport Two-Column Hero */}
+      <main
+        id="main-content"
+        className="mx-auto flex w-full max-w-[1160px] flex-1 items-center px-5 py-12 sm:px-10 lg:py-16"
+      >
         <section
-          id="work"
-          aria-labelledby="work-heading"
-          className="border-t border-mist-border py-14 sm:py-20"
+          id="top"
+          aria-labelledby="hero-heading"
+          className="grid w-full grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-12"
         >
-          <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-10">
-            <div className="md:col-span-7">
-              <p className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
-                {copy.work.index} — {copy.work.label}
-              </p>
-              <h2
-                id="work-heading"
-                className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-ink sm:text-[1.75rem]"
-              >
-                {copy.work.heading}
-              </h2>
-              <p className="mt-4 text-sm leading-[1.8] text-ink-secondary sm:text-[0.9375rem]">
-                {copy.work.body}
-              </p>
+          {/* Left Column: Crisp Headline, 2-Line Bio, Mechanical Action Buttons */}
+          <div className="lg:col-span-5">
+            <p className="inline-block border-[1.5px] border-ink bg-white px-2.5 py-1 font-mono text-xs font-semibold tracking-tight text-ink shadow-[2px_2px_0_#111111]">
+              {copy.hero.eyebrow}
+            </p>
+
+            <h1
+              id="hero-heading"
+              className="mt-6 text-[2.75rem] leading-[1.08] font-black tracking-[-0.035em] text-ink sm:text-[3.5rem]"
+            >
+              {copy.hero.headlineLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </h1>
+
+            <div className="mt-6 space-y-1 text-[15px] leading-[1.65] text-ink-muted sm:text-base">
+              <p>{copy.hero.bioLine1}</p>
+              <p>{copy.hero.bioLine2}</p>
             </div>
 
-            <div className="md:col-span-5 md:pt-7">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {/* Primary Pink Split Control: mailto + one-click Copy */}
+              <div className="neo-btn inline-flex items-stretch bg-pink text-sm font-bold text-ink">
+                <a
+                  href={CONTACT_EMAIL_HREF}
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-pink-hover focus-visible:outline-offset-[-4px]"
+                >
+                  <MailIcon className="h-4 w-4 shrink-0" />
+                  <span className="font-mono text-[13px] font-bold">
+                    {CONTACT_EMAIL}
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={copy.hero.copyAriaLabel}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 border-l-2 border-ink px-3 py-2.5 text-xs font-bold transition-colors focus-visible:outline-offset-[-4px] ${
+                    copied
+                      ? 'bg-sun text-ink'
+                      : 'bg-pink text-ink hover:bg-pink-hover'
+                  }`}
+                >
+                  {copied ? (
+                    <CheckIcon className="h-3.5 w-3.5 shrink-0" />
+                  ) : (
+                    <CopyIcon className="h-3.5 w-3.5 shrink-0" />
+                  )}
+                  <span className="whitespace-nowrap">
+                    {copied ? copy.hero.copiedButton : copy.hero.copyButton}
+                  </span>
+                </button>
+              </div>
+
+              {/* Secondary White Button: GitHub */}
               <a
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-xl border border-mist-border bg-white/80 p-6 backdrop-blur-sm transition-colors hover:border-mist-border-strong hover:bg-white"
+                className="neo-btn inline-flex items-center gap-2 bg-white px-4 py-2.5 text-sm font-bold text-ink no-underline hover:bg-cream"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-mist-border bg-mist-bg text-ink">
-                    <GitHubIcon className="h-5 w-5" />
-                  </div>
-                  <ArrowUpRightIcon className="h-4 w-4 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
-                </div>
-
-                <p className="mt-5 font-mono text-sm font-medium text-ink">
-                  {GITHUB_DISPLAY}
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                  {copy.work.cardSubtitle}
-                </p>
-
-                <div className="mt-5 flex items-center gap-1.5 border-t border-mist-border/80 pt-4 text-xs font-medium text-accent">
-                  <span>{copy.work.cardAction}</span>
-                  <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                </div>
+                <GitHubIcon className="h-4 w-4 shrink-0" />
+                <span>{copy.hero.githubButton}</span>
+                <ArrowRightIcon className="h-4 w-4 shrink-0" />
               </a>
             </div>
           </div>
-        </section>
 
-        {/* Section 03: Contact (Email + GitHub only) */}
-        <section
-          id="contact"
-          aria-labelledby="contact-heading"
-          className="border-t border-mist-border py-14 sm:py-20"
-        >
-          <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-10">
-            <div className="md:col-span-5">
-              <p className="font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
-                {copy.contact.index} — {copy.contact.label}
-              </p>
-              <h2
-                id="contact-heading"
-                className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-ink sm:text-[1.75rem]"
-              >
-                {copy.contact.heading}
-              </h2>
-              <p className="mt-4 text-sm leading-[1.8] text-ink-secondary sm:text-[0.9375rem]">
-                {copy.contact.body}
-              </p>
-            </div>
+          {/* Right Column: Retro OS Channel Window + 3 Playful Pixel Stickers */}
+          <div className="lg:col-span-7">
+            <div
+              ref={windowAreaRef}
+              className="relative mx-auto max-w-[540px] pt-11 pb-6 sm:px-6 lg:ml-auto lg:mr-0"
+            >
+              {/* Sticker 1 (Top-left floating above window, like Raft's blue crystal) */}
+              <div className="absolute -top-2 left-3 z-20 sm:-top-3 sm:left-4">
+                <button
+                  type="button"
+                  onClick={() => handleStickerClick('fog')}
+                  aria-label={copy.stickers.fog.ariaLabel}
+                  aria-expanded={activeSticker === 'fog'}
+                  className={`cursor-pointer p-0 focus-visible:outline-offset-4 ${
+                    boopedSticker === 'fog' ? 'sticker-boop' : 'sticker-a'
+                  }`}
+                >
+                  <StickerFogCloud className="h-11 w-11 shadow-[3px_3px_0_#111111] sm:h-12 sm:w-12" />
+                </button>
 
-            <div className="overflow-hidden rounded-xl border border-mist-border bg-white/80 backdrop-blur-sm md:col-span-7 md:mt-7">
-              <div className="divide-y divide-mist-border">
-                {/* Email row */}
-                <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-                  <div className="min-w-0">
-                    <p className="font-mono text-[11px] tracking-[0.1em] text-ink-muted uppercase">
-                      {copy.contact.emailLabel}
+                {activeSticker === 'fog' && (
+                  <div
+                    role="note"
+                    className="bubble-pop absolute top-13 left-0 z-30 w-52 border-2 border-ink bg-white p-2.5 text-xs shadow-[3px_3px_0_#111111] sm:left-2"
+                  >
+                    <p className="font-mono font-bold text-ink">
+                      {copy.stickers.fog.quote}
                     </p>
-                    <a
-                      href={CONTACT_EMAIL_HREF}
-                      className="mt-1 inline-block font-mono text-sm font-medium text-ink underline-offset-4 hover:underline sm:text-[0.9375rem]"
+                    <p className="mt-0.5 text-ink-muted">
+                      {copy.stickers.fog.subline}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Main Retro OS Channel Window */}
+              <div className="neo-window relative z-10 bg-white">
+                {/* Window Header Bar */}
+                <div className="flex items-center justify-between gap-2 border-b-2 border-ink px-3.5 py-2.5 sm:px-4">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center border-2 border-ink bg-sun font-mono text-xs font-black text-ink"
                     >
-                      {CONTACT_EMAIL}
-                    </a>
+                      #
+                    </span>
+                    <span className="truncate text-sm font-bold text-ink">
+                      {copy.window.channelName}
+                    </span>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-                        copied
-                          ? 'border-accent/40 bg-mist-tint text-accent'
-                          : 'border-mist-border bg-mist-bg/70 text-ink-secondary hover:border-mist-border-strong hover:bg-white hover:text-ink'
-                      }`}
+                  <div className="flex shrink-0 items-center gap-2.5">
+                    {/* Retro square window indicators: ■ □ □ */}
+                    <div
+                      aria-hidden="true"
+                      className="hidden items-center gap-1 sm:flex"
                     >
-                      {copied ? (
-                        <CheckIcon className="h-3.5 w-3.5" />
-                      ) : (
-                        <CopyIcon className="h-3.5 w-3.5" />
-                      )}
+                      <span className="h-2 w-2 bg-ink" />
+                      <span className="h-2 w-2 border-[1.5px] border-ink bg-white" />
+                      <span className="h-2 w-2 border-[1.5px] border-ink bg-white" />
+                    </div>
+
+                    {/* Framed live Shenzhen clock + status pill */}
+                    <div className="inline-flex items-center gap-1.5 border-2 border-ink bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-ink shadow-[2px_2px_0_#111111]">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 bg-[#22C55E]"
+                      />
                       <span>
-                        {copied
-                          ? copy.contact.copied
-                          : copy.contact.copyEmail}
+                        {copy.window.cityLabel} {szTime}
                       </span>
-                    </button>
-
-                    <a
-                      href={CONTACT_EMAIL_HREF}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#232f3d]"
-                    >
-                      <MailIcon className="h-3.5 w-3.5" />
-                      <span>{copy.contact.sendEmail}</span>
-                    </a>
+                      <span
+                        aria-hidden="true"
+                        className="hidden text-ink-subtle sm:inline"
+                      >
+                        ·
+                      </span>
+                      <span className="hidden sm:inline">
+                        {copy.window.statusLabel}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                {/* GitHub row */}
-                <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-                  <div className="min-w-0">
-                    <p className="font-mono text-[11px] tracking-[0.1em] text-ink-muted uppercase">
-                      {copy.contact.githubLabel}
+                {/* Window Message Feed */}
+                <div
+                  key={locale}
+                  className="space-y-4 px-4 pt-5 pb-10 sm:px-5 sm:pt-6 sm:pb-12"
+                >
+                  {copy.window.entries.map((entry, idx) => (
+                    <article
+                      key={entry.id}
+                      style={{ animationDelay: `${idx * 65}ms` }}
+                      className="feed-item flex items-start gap-3"
+                    >
+                      {renderEntryAvatar(entry.id)}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline gap-2">
+                          <h2 className="text-[13px] font-extrabold text-ink">
+                            {entry.author}
+                          </h2>
+                          <span className="font-mono text-[11px] text-ink-subtle">
+                            {entry.tag}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[13px] leading-[1.55] text-ink-muted sm:text-[13.5px]">
+                          {entry.body}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+
+                  {/* Fourth Entry: Authentic Wh1isper Sign-off + Links + Blinking Pixel Cursor */}
+                  <div
+                    style={{ animationDelay: '200ms' }}
+                    className="feed-item flex items-start gap-3 border-t border-dashed border-ink/20 pt-4"
+                  >
+                    <PixelAvatarWh1isper className="h-7 w-7 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-[13px] font-extrabold text-ink">
+                          {copy.window.closerAuthor}
+                        </span>
+                        <span className="font-mono text-[11px] text-ink-subtle">
+                          {copy.window.closerTag}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[13px] leading-[1.6] text-ink sm:text-[13.5px]">
+                        {copy.window.closerBeforeGithub}
+                        <a
+                          href={GITHUB_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold text-ink underline decoration-2 underline-offset-2 hover:bg-sun"
+                        >
+                          {copy.window.closerGithubText}
+                        </a>
+                        {copy.window.closerBetween}
+                        <a
+                          href={CONTACT_EMAIL_HREF}
+                          className="font-mono font-bold text-ink underline decoration-2 underline-offset-2 hover:bg-pink/50"
+                        >
+                          {CONTACT_EMAIL}
+                        </a>
+                        {copy.window.closerAfterEmail}
+                        <span
+                          aria-hidden="true"
+                          className="pixel-cursor ml-1 inline-block h-3.5 w-2 translate-y-0.5 bg-ink"
+                        />
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Sticker 2 (Bottom-left corner: Pixel Sisyphus — Camus Easter Egg) */}
+              <div className="absolute bottom-0 left-0 z-20 sm:left-1">
+                <button
+                  type="button"
+                  onClick={() => handleStickerClick('sisyphus')}
+                  aria-label={copy.stickers.sisyphus.ariaLabel}
+                  aria-expanded={activeSticker === 'sisyphus'}
+                  className={`cursor-pointer p-0 focus-visible:outline-offset-4 ${
+                    boopedSticker === 'sisyphus' ? 'sticker-boop' : 'sticker-b'
+                  }`}
+                >
+                  <StickerSisyphus className="h-11 w-11 shadow-[3px_3px_0_#111111] sm:h-12 sm:w-12" />
+                </button>
+
+                {activeSticker === 'sisyphus' && (
+                  <div
+                    role="note"
+                    className="bubble-pop absolute bottom-14 left-0 z-30 w-60 border-2 border-ink bg-white p-2.5 text-xs shadow-[3px_3px_0_#111111]"
+                  >
+                    <p className="font-serif italic font-bold text-ink">
+                      &ldquo;{copy.stickers.sisyphus.quote}&rdquo;
                     </p>
-                    <a
-                      href={GITHUB_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 inline-block font-mono text-sm font-medium text-ink underline-offset-4 hover:underline sm:text-[0.9375rem]"
-                    >
-                      {GITHUB_DISPLAY}
-                    </a>
+                    <p className="mt-1 font-mono text-[11px] text-ink-muted">
+                      {copy.stickers.sisyphus.subline}
+                    </p>
                   </div>
+                )}
+              </div>
 
-                  <div className="flex shrink-0 items-center">
-                    <a
-                      href={GITHUB_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-mist-border bg-mist-bg/70 px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-mist-border-strong hover:bg-white hover:text-ink"
-                    >
-                      <GitHubIcon className="h-3.5 w-3.5" />
-                      <span>{copy.contact.githubAction}</span>
-                      <ArrowUpRightIcon className="h-3.5 w-3.5 text-ink-muted" />
-                    </a>
+              {/* Sticker 3 (Bottom-right corner: Pixel Terminal Spark) */}
+              <div className="absolute right-0 bottom-0 z-20 sm:right-1">
+                <button
+                  type="button"
+                  onClick={() => handleStickerClick('terminal')}
+                  aria-label={copy.stickers.terminal.ariaLabel}
+                  aria-expanded={activeSticker === 'terminal'}
+                  className={`cursor-pointer p-0 focus-visible:outline-offset-4 ${
+                    boopedSticker === 'terminal' ? 'sticker-boop' : 'sticker-c'
+                  }`}
+                >
+                  <StickerTerminalSpark className="h-11 w-11 shadow-[3px_3px_0_#111111] sm:h-12 sm:w-12" />
+                </button>
+
+                {activeSticker === 'terminal' && (
+                  <div
+                    role="note"
+                    className="bubble-pop absolute right-0 bottom-14 z-30 w-56 border-2 border-ink bg-white p-2.5 text-xs shadow-[3px_3px_0_#111111]"
+                  >
+                    <p className="font-mono font-bold text-ink">
+                      {copy.stickers.terminal.quote}
+                    </p>
+                    <p className="mt-0.5 text-ink-muted">
+                      {copy.stickers.terminal.subline}
+                    </p>
                   </div>
-                </div>
+                )}
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-mist-border/90">
-        <div className="mx-auto flex max-w-[960px] flex-col gap-4 px-5 py-8 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2.5">
-            <div className="flex items-center gap-2.5">
-              <FogMark className="h-5 w-5 shrink-0" />
-              <span className="font-mono text-ink-secondary">
-                {copy.hero.name} · {DOMAIN_DISPLAY}
-              </span>
-            </div>
-            <span
-              aria-hidden="true"
-              className="hidden text-mist-border-strong sm:inline"
-            >
-              |
+      {/* Minimal Bottom Footer */}
+      <footer className="w-full border-t border-ink/15">
+        <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-2 px-5 py-4 font-mono text-xs text-ink-subtle sm:flex-row sm:items-center sm:px-10">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="font-bold text-ink">
+              Wh1isper · {DOMAIN_DISPLAY}
             </span>
-            <span>{copy.footer.note}</span>
+            <span aria-hidden="true">/</span>
+            <span>{copy.footer.location}</span>
           </div>
 
-          <div className="flex items-center gap-4 font-mono">
+          <div className="flex items-center gap-4">
             <a
               href={CONTACT_EMAIL_HREF}
-              className="text-ink-muted transition-colors hover:text-ink"
+              className="text-ink-muted underline-offset-4 hover:text-ink hover:underline"
             >
               {CONTACT_EMAIL}
             </a>
@@ -495,7 +593,7 @@ export default function App() {
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ink-muted transition-colors hover:text-ink"
+              className="text-ink-muted underline-offset-4 hover:text-ink hover:underline"
             >
               GitHub
             </a>

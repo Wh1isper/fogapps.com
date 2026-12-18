@@ -6,11 +6,20 @@ export const GITHUB_URL = 'https://github.com/Wh1isper';
 export const GITHUB_DISPLAY = 'github.com/Wh1isper';
 export const DOMAIN_DISPLAY = 'fogapps.com';
 
-export interface ServiceArea {
-  index: string;
-  title: string;
-  summary: string;
-  capabilities: readonly string[];
+export type StickerId = 'fog' | 'sisyphus' | 'terminal';
+
+export interface FeedEntry {
+  id: 'ai' | 'web' | 'systems';
+  author: string;
+  tag: string;
+  body: string;
+}
+
+export interface StickerCopy {
+  id: StickerId;
+  ariaLabel: string;
+  quote: string;
+  subline: string;
 }
 
 export interface SiteCopy {
@@ -20,214 +29,194 @@ export interface SiteCopy {
   nav: {
     skipToContent: string;
     languageGroupLabel: string;
+    githubButton: string;
+    emailButton: string;
   };
   hero: {
-    role: string;
-    name: string;
-    lead: string;
-    note: string;
-    emailCta: string;
-    copyEmail: string;
-    copied: string;
+    eyebrow: string;
+    headlineLines: readonly [string, string, string];
+    bioLine1: string;
+    bioLine2: string;
+    copyButton: string;
+    copiedButton: string;
+    copyAriaLabel: string;
     copiedAnnouncement: string;
     copyFailedAnnouncement: string;
-    githubCta: string;
+    githubButton: string;
   };
-  services: {
-    index: string;
-    label: string;
-    heading: string;
-    intro: string;
-    items: readonly ServiceArea[];
+  window: {
+    channelName: string;
+    cityLabel: string;
+    statusLabel: string;
+    entries: readonly FeedEntry[];
+    closerAuthor: string;
+    closerTag: string;
+    closerBeforeGithub: string;
+    closerGithubText: string;
+    closerBetween: string;
+    closerAfterEmail: string;
   };
-  work: {
-    index: string;
-    label: string;
-    heading: string;
-    body: string;
-    cardSubtitle: string;
-    cardAction: string;
-  };
-  contact: {
-    index: string;
-    label: string;
-    heading: string;
-    body: string;
-    emailLabel: string;
-    sendEmail: string;
-    copyEmail: string;
-    copied: string;
-    githubLabel: string;
-    githubAction: string;
-  };
+  stickers: Record<StickerId, StickerCopy>;
   footer: {
-    note: string;
+    location: string;
   };
 }
 
 export const SITE_COPY: Record<Locale, SiteCopy> = {
   en: {
     htmlLang: 'en',
-    title: 'Wh1isper — Independent Developer & AI Engineer | fogapps.com',
+    title: 'Wh1isper — AI Engineer & Independent Developer | fogapps.com',
     description:
-      'Wh1isper is an independent developer and AI engineer building AI applications, agent workflows, full-stack web MVPs, and custom internal business systems.',
+      'Wh1isper builds AI applications, agent workflows, full-stack web MVPs, and custom internal systems solo. No portfolio deck—read the code on GitHub or email hi@fogapps.com.',
     nav: {
       skipToContent: 'Skip to content',
-      languageGroupLabel: 'Language selection',
+      languageGroupLabel: 'Switch language',
+      githubButton: 'GitHub',
+      emailButton: 'hi@fogapps.com',
     },
     hero: {
-      role: 'Independent Developer · AI Engineer',
-      name: 'Wh1isper',
-      lead: 'Building practical AI systems, fast full-stack web products, and tailored internal software—end to end, from architecture to production.',
-      note: 'Independent engineering practice hosted at fogapps.com. Working directly with founders and teams who value clarity, velocity, and maintainable code.',
-      emailCta: 'Email hi@fogapps.com',
-      copyEmail: 'Copy email',
-      copied: 'Copied',
+      eyebrow: 'Wh1isper · AI Engineer & Indie Dev',
+      headlineLines: ['Ship real AI', '& web software,', 'solo.'],
+      bioLine1: 'Independent AI & full-stack engineer in Shenzhen.',
+      bioLine2: 'No portfolio deck. Read the code on GitHub.',
+      copyButton: 'Copy',
+      copiedButton: 'Copied!',
+      copyAriaLabel: 'Copy email address hi@fogapps.com',
       copiedAnnouncement: 'Copied hi@fogapps.com to clipboard.',
-      copyFailedAnnouncement:
-        'Unable to copy automatically. Email address is hi@fogapps.com.',
-      githubCta: 'GitHub',
+      copyFailedAnnouncement: 'Copy failed. Email address is hi@fogapps.com.',
+      githubButton: 'GitHub',
     },
-    services: {
-      index: '01',
-      label: 'Collaboration',
-      heading: 'Three areas of focus',
-      intro:
-        'Direct engineering engagements where clear system boundaries and durable execution matter more than process overhead.',
-      items: [
+    window: {
+      channelName: 'fogapps',
+      cityLabel: 'SZ',
+      statusLabel: 'Open for work',
+      entries: [
         {
-          index: '01',
-          title: 'AI Applications & Agent Engineering',
-          summary:
-            'Production LLM applications, tool-using agent workflows, retrieval pipelines, and evaluation harnesses engineered for reliability beyond demos.',
-          capabilities: [
-            'Agent Workflows',
-            'LLM Integration',
-            'Eval & Reliability',
-          ],
+          id: 'ai',
+          author: 'AI & Agents',
+          tag: '01',
+          body: 'Production LLM apps, multi-step agent workflows, tool use & eval loops built to hold up past the demo.',
         },
         {
-          index: '02',
-          title: 'Full-Stack Web & Fast MVP Delivery',
-          summary:
-            'End-to-end web products covering interface craft, backend APIs, data modeling, and deployment—shipping quickly without throwaway debt.',
-          capabilities: [
-            'Full-Stack Architecture',
-            'Rapid MVP',
-            'Production Launch',
-          ],
+          id: 'web',
+          author: 'Full-Stack / MVP',
+          tag: '02',
+          body: "Zero-to-one web products, API to UI, shipped fast on a clean codebase you won't have to rewrite.",
         },
         {
-          index: '03',
-          title: 'Custom Internal Business Systems',
-          summary:
-            'Tailored internal tools, operational dashboards, and workflow automation modeled closely around how your team actually operates.',
-          capabilities: [
-            'Internal Tools',
-            'Workflow Automation',
-            'System Integration',
-          ],
+          id: 'systems',
+          author: 'Internal Systems',
+          tag: '03',
+          body: 'Bespoke ops dashboards, approvals & workflow tools shaped around how your team actually runs.',
         },
       ],
+      closerAuthor: 'Wh1isper',
+      closerTag: 'open',
+      closerBeforeGithub: '139+ public repos on ',
+      closerGithubText: 'GitHub',
+      closerBetween: ' (Python, TS). Building something interesting? Email ',
+      closerAfterEmail: '.',
     },
-    work: {
-      index: '02',
-      label: 'Engineering',
-      heading: 'Real code over curated case studies',
-      body: 'This site intentionally avoids a portfolio gallery, marketing write-ups, or client logo walls. The clearest evidence of engineering judgment lives in actual repositories, commit history, and architectural trade-offs—public on GitHub.',
-      cardSubtitle: 'Public repositories, tools, and engineering work',
-      cardAction: 'Inspect code on GitHub',
-    },
-    contact: {
-      index: '03',
-      label: 'Contact',
-      heading: 'Start a direct conversation',
-      body: 'Have a concrete technical problem, MVP scope, or internal workflow to build? Send a concise email with context and timeline—direct mail is the fastest path to a clear reply.',
-      emailLabel: 'Email',
-      sendEmail: 'Send email',
-      copyEmail: 'Copy',
-      copied: 'Copied',
-      githubLabel: 'GitHub',
-      githubAction: 'Open profile',
+    stickers: {
+      fog: {
+        id: 'fog',
+        ariaLabel: 'Pixel fog mascot',
+        quote: 'fogapps.com',
+        subline: 'Small footprint, fast ship.',
+      },
+      sisyphus: {
+        id: 'sisyphus',
+        ariaLabel: 'Pixel Sisyphus easter egg',
+        quote: 'Il faut imaginer Sisyphe heureux.',
+        subline: 'Keep pushing. Keep shipping.',
+      },
+      terminal: {
+        id: 'terminal',
+        ariaLabel: 'Pixel terminal spark',
+        quote: '139+ repos & counting.',
+        subline: 'Git history beats a pitch deck.',
+      },
     },
     footer: {
-      note: 'Minimal static architecture on Cloudflare.',
+      location: 'Shenzhen · UTC+8',
     },
   },
   zh: {
     htmlLang: 'zh-CN',
     title: 'Wh1isper — 独立开发者 & AI 工程师 | fogapps.com',
     description:
-      'Wh1isper，独立开发者与 AI 工程师，专注于 AI 应用与 Agent 工程、Web 全栈与 MVP 快速交付，以及内部业务系统定制。',
+      'Wh1isper，坐标深圳的独立开发者与 AI 工程师，专注 AI 应用与 Agent 工程、Web 全栈 MVP 快速交付与内部业务系统定制。不摆作品集，直接去 GitHub 看代码，或发邮件至 hi@fogapps.com。',
     nav: {
       skipToContent: '跳至正文',
-      languageGroupLabel: '切换显示语言',
+      languageGroupLabel: '切换语言',
+      githubButton: 'GitHub',
+      emailButton: '发邮件',
     },
     hero: {
-      role: '独立开发者 · AI 工程师',
-      name: 'Wh1isper',
-      lead: '专注打造务实的 AI 应用、敏捷的 Web 全栈产品与贴合业务的内部系统——从架构设计到生产交付，端到端推进。',
-      note: '个人技术站点托管于 fogapps.com。直接与重视工程清晰度、代码质量与交付效率的创始人及团队合作。',
-      emailCta: '发送邮件 hi@fogapps.com',
-      copyEmail: '复制邮箱',
-      copied: '已复制',
+      eyebrow: 'Wh1isper · 独立开发者 & AI 工程师',
+      headlineLines: ['AI 与全栈，', '把靠谱软件', '独立交付。'],
+      bioLine1: '坐标深圳，专注 Python 与 TypeScript 工程交付。',
+      bioLine2: '不摆作品集，直接去 GitHub 看真实代码。',
+      copyButton: '复制',
+      copiedButton: '已复制!',
+      copyAriaLabel: '复制邮箱地址 hi@fogapps.com',
       copiedAnnouncement: '已复制邮箱地址 hi@fogapps.com 到剪贴板。',
-      copyFailedAnnouncement:
-        '无法自动复制，请手动使用邮箱地址 hi@fogapps.com。',
-      githubCta: 'GitHub',
+      copyFailedAnnouncement: '自动复制失败，请手动使用 hi@fogapps.com。',
+      githubButton: 'GitHub',
     },
-    services: {
-      index: '01',
-      label: '合作方向',
-      heading: '三类核心工程服务',
-      intro:
-        '聚焦清晰的系统边界与直接的工程落地，减少中间沟通损耗，交付可长期演进的软件系统。',
-      items: [
+    window: {
+      channelName: '合作频道',
+      cityLabel: '深圳',
+      statusLabel: '可接单',
+      entries: [
         {
-          index: '01',
-          title: 'AI 应用与 Agent 工程',
-          summary:
-            '面向生产环境的 LLM 应用开发、多步 Agent 工作流编排、工具调用集成与评测稳定性建设，注重可控落地而非概念演示。',
-          capabilities: ['Agent 工作流', 'LLM 工程化', '评测与稳定性'],
+          id: 'ai',
+          author: 'AI 与 Agent',
+          tag: '01',
+          body: '面向生产的 LLM 应用、多步 Agent 工作流、工具调用与评测体系，不做一次性 Demo。',
         },
         {
-          index: '02',
-          title: 'Web 全栈 / MVP 快速交付',
-          summary:
-            '覆盖前端交互、后端接口、数据建模与云端部署的完整交付，以干净可扩展的架构快速验证产品，避免推倒重来的技术债。',
-          capabilities: ['全栈架构', 'MVP 快速落地', '生产部署'],
+          id: 'web',
+          author: 'Web 全栈 / MVP',
+          tag: '02',
+          body: '从接口到界面完整上线，代码干净可维护，帮想法快速验证落地。',
         },
         {
-          index: '03',
-          title: '内部业务系统定制',
-          summary:
-            '围绕团队真实流程定制后台管理系统、运营看板与自动化流转工具，打通内部数据链路，提升业务协作效率。',
-          capabilities: ['内部工具', '流程自动化', '业务系统集成'],
+          id: 'systems',
+          author: '内部业务系统',
+          tag: '03',
+          body: '贴合团队真实流程定制后台、看板与自动化工具，把繁琐流转直接跑顺。',
         },
       ],
+      closerAuthor: 'Wh1isper',
+      closerTag: '在线',
+      closerBeforeGithub: '在 ',
+      closerGithubText: 'GitHub',
+      closerBetween: ' 写了 139+ 个公开仓库。有靠谱的想法或系统要做？直接发邮件到 ',
+      closerAfterEmail: ' 聊。',
     },
-    work: {
-      index: '02',
-      label: '代码与实践',
-      heading: '以真实代码代替案例包装',
-      body: '本站刻意不设作品集陈列、包装过的案例介绍或客户 Logo 墙。评估工程能力与代码品味最直接的方式，是在 GitHub 上查看真实的代码仓库、提交记录与技术实现。',
-      cardSubtitle: '开源仓库、工程工具与日常代码实践',
-      cardAction: '前往 GitHub 查看代码',
-    },
-    contact: {
-      index: '03',
-      label: '联系与合作',
-      heading: '直接沟通你的需求',
-      body: '如果你有明确的技术问题、产品 MVP 计划或内部系统定制需求，欢迎直接发邮件简述背景与预期周期，我会尽快回复。',
-      emailLabel: '电子邮箱',
-      sendEmail: '发邮件',
-      copyEmail: '复制',
-      copied: '已复制',
-      githubLabel: 'GitHub',
-      githubAction: '打开主页',
+    stickers: {
+      fog: {
+        id: 'fog',
+        ariaLabel: '像素云朵彩蛋',
+        quote: 'fogapps.com',
+        subline: '轻巧上线，少点废话。',
+      },
+      sisyphus: {
+        id: 'sisyphus',
+        ariaLabel: '西西弗斯像素彩蛋',
+        quote: 'Il faut imaginer Sisyphe heureux.',
+        subline: '推石上山，乐在其中。',
+      },
+      terminal: {
+        id: 'terminal',
+        ariaLabel: '像素终端彩蛋',
+        quote: '139+ 个公开仓库。',
+        subline: '代码比 PPT 诚实。',
+      },
     },
     footer: {
-      note: '极简静态架构 · Cloudflare 托管。',
+      location: '深圳 · UTC+8',
     },
   },
 };
