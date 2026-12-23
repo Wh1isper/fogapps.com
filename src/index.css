@@ -53,6 +53,14 @@
   }
 }
 
+/* Avoid double scrollbar compensation when html already reserves a stable gutter. */
+@supports (scrollbar-gutter: stable) {
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
 .dot-grid-canvas {
   background-color: var(--color-mist);
   background-image: radial-gradient(rgba(17, 17, 17, 0.085) 1px, transparent 1px);
