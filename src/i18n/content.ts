@@ -4,7 +4,18 @@ export const CONTACT_EMAIL = 'hi@fogapps.com';
 export const CONTACT_EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
 export const GITHUB_URL = 'https://github.com/Wh1isper';
 export const DOMAIN_DISPLAY = 'fogapps.com';
+export const TOOLS_DOMAIN_DISPLAY = 'tools.fogapps.com';
 export const CAMUS_QUOTE = 'Il faut imaginer Sisyphe heureux.';
+
+export const FEATURED_TOOLS = [
+  { path: '/data', en: 'JSON / YAML', zh: '格式转换' },
+  { path: '/jwt', en: 'JWT', zh: 'JWT' },
+  { path: '/tokenizer', en: 'Tokenizer', zh: '分词器' },
+] as const;
+
+export function buildToolsUrl(path: '/' | typeof FEATURED_TOOLS[number]['path'], locale: Locale): string {
+  return `https://${TOOLS_DOMAIN_DISPLAY}${path}?lang=${locale}`;
+}
 
 export type CapabilityId = 'ai' | 'web' | 'systems';
 
@@ -23,6 +34,12 @@ export interface SiteCopy {
     skipToContent: string;
     languageGroupLabel: string;
     cityLabel: string;
+    toolsLink: string;
+  };
+  toolsSpotlight: {
+    title: string;
+    summary: string;
+    allToolsButton: string;
   };
   hero: {
     headlineLine1: string;
@@ -55,6 +72,12 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       skipToContent: 'Skip to content',
       languageGroupLabel: 'Switch language',
       cityLabel: 'Shenzhen',
+      toolsLink: 'Tools',
+    },
+    toolsSpotlight: {
+      title: 'Developer tools',
+      summary: 'Convert data, inspect JWTs, and count tokens right in your browser.',
+      allToolsButton: 'All tools',
     },
     hero: {
       headlineLine1: "Hey, I'm Wh1isper.",
@@ -104,6 +127,12 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       skipToContent: '跳至正文',
       languageGroupLabel: '切换语言',
       cityLabel: '深圳',
+      toolsLink: '工具',
+    },
+    toolsSpotlight: {
+      title: '开发者工具',
+      summary: '转格式、解析 JWT、统计 Token，数据留在你的浏览器里。',
+      allToolsButton: '全部工具',
     },
     hero: {
       headlineLine1: '你好，我是 Wh1isper。',

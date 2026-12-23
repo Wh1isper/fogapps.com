@@ -145,6 +145,34 @@ export function PixelCardSystems(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** Original 16x16 crisp pixel toolbox icon for the tools.fogapps.com entry */
+export function PixelToolboxIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true" {...props}>
+      {/* Top handle */}
+      <rect x="5" y="2" width="6" height="1" fill="#111111" />
+      <rect x="5" y="3" width="1" height="2" fill="#111111" />
+      <rect x="10" y="3" width="1" height="2" fill="#111111" />
+      {/* Outer toolbox shell */}
+      <rect x="1" y="5" width="14" height="9" fill="#111111" />
+      {/* Lid highlight */}
+      <rect x="2" y="6" width="12" height="2" fill="#6EE7B7" />
+      <rect x="2" y="6" width="12" height="1" fill="#A7F3D0" />
+      {/* Divider & center clasp */}
+      <rect x="2" y="8" width="12" height="1" fill="#111111" />
+      {/* Lower body */}
+      <rect x="2" y="9" width="12" height="4" fill="#FFFFFF" />
+      <rect x="2" y="12" width="12" height="1" fill="#F2F4F1" />
+      {/* Center pixel latch */}
+      <rect x="7" y="7" width="2" height="3" fill="#111111" />
+      <rect x="7" y="8" width="2" height="1" fill="#FFB067" />
+      {/* Subtle side rivets */}
+      <rect x="3" y="10" width="1" height="1" fill="#111111" />
+      <rect x="12" y="10" width="1" height="1" fill="#111111" />
+    </svg>
+  );
+}
+
 export function MailIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg

@@ -9,6 +9,7 @@ import {
   PixelCardSystems,
   PixelCardWeb,
   PixelFogEmblem,
+  PixelToolboxIcon,
   StampSceneSisyphus,
 } from './components/Icons';
 import {
@@ -16,8 +17,11 @@ import {
   CONTACT_EMAIL,
   CONTACT_EMAIL_HREF,
   DOMAIN_DISPLAY,
+  FEATURED_TOOLS,
   GITHUB_URL,
   SITE_COPY,
+  TOOLS_DOMAIN_DISPLAY,
+  buildToolsUrl,
   type CapabilityId,
 } from './i18n/content';
 import {
@@ -226,14 +230,14 @@ export default function App() {
 
       {/* Floating Minimal Header on Mist Dot-Grid Canvas */}
       <header data-testid="header" className="w-full pt-5 sm:pt-7">
-        <div className="mx-auto flex max-w-[960px] items-center justify-between gap-3 px-5 sm:px-8">
+        <div className="mx-auto flex max-w-[960px] items-center justify-between gap-2 px-5 sm:gap-3 sm:px-8">
           <a
             href="#top"
             lang="en"
-            className="inline-flex min-w-0 items-center gap-2.5 text-ink no-underline"
+            className="inline-flex min-w-0 items-center gap-2 text-ink no-underline sm:gap-2.5"
           >
             <PixelFogEmblem className="h-7 w-7 shrink-0 shadow-[2px_2px_0_#111111]" />
-            <span className="text-base font-black tracking-[-0.03em] text-ink sm:text-[17px]">
+            <span className="truncate text-base font-black tracking-[-0.03em] text-ink sm:text-[17px]">
               Wh1isper
             </span>
             <span className="hidden border-2 border-ink bg-white px-1.5 py-0.5 font-mono text-[11px] font-bold text-ink shadow-[2px_2px_0_#111111] sm:inline-block">
@@ -241,7 +245,21 @@ export default function App() {
             </span>
           </a>
 
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <a
+              href={buildToolsUrl('/', locale)}
+              data-testid="nav-tools"
+              className="inline-flex h-[30px] items-center gap-1.5 border-2 border-ink bg-mint px-2 text-xs font-extrabold text-ink no-underline shadow-[2px_2px_0_#111111] transition-colors hover:bg-mint-hover sm:px-2.5"
+            >
+              <PixelToolboxIcon className="hidden h-3.5 w-3.5 shrink-0 sm:block" />
+              <StableText
+                locale={locale}
+                className="inline-grid place-items-center whitespace-nowrap"
+                en={EN_COPY.nav.toolsLink}
+                zh={ZH_COPY.nav.toolsLink}
+              />
+            </a>
+
             {/* Auto-sized via CSS grid overlap: locks to max(Shenzhen HH:MM, 深圳 HH:MM) */}
             <div
               data-testid="clock-pill"
@@ -487,7 +505,81 @@ export default function App() {
           </div>
         </section>
 
-        {/* Block 2: 3-Column Capability Cartridge Cards */}
+        {/* Block 2: Compact Horizontal Developer Tools Entry */}
+        <section
+          data-testid="tools-spotlight"
+          aria-labelledby="tools-spotlight-heading"
+          className="neo-bento-card card-reveal overflow-hidden bg-white"
+        >
+          <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+            <div className="grid min-w-0 grid-cols-[auto_1fr] items-start gap-x-3.5 sm:flex">
+              <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center border-2 border-ink bg-lavender shadow-[2px_2px_0_#111111]">
+                <PixelToolboxIcon className="h-6 w-6" />
+              </div>
+
+              <div className="contents sm:block sm:min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2
+                    id="tools-spotlight-heading"
+                    className="text-base leading-6 font-black tracking-[-0.02em] text-ink sm:text-[17px]"
+                  >
+                    <StableText
+                      locale={locale}
+                      className="items-start"
+                      en={EN_COPY.toolsSpotlight.title}
+                      zh={ZH_COPY.toolsSpotlight.title}
+                    />
+                  </h2>
+                  <span
+                    lang="en"
+                    className="border-2 border-ink bg-mist-panel px-1.5 py-0.5 font-mono text-[11px] font-bold text-ink"
+                  >
+                    {TOOLS_DOMAIN_DISPLAY}
+                  </span>
+                </div>
+
+                <p className="col-span-2 mt-3 max-w-[38rem] text-[13.5px] sm:mt-1.5 leading-[1.6] text-ink-muted">
+                  <StableText
+                    locale={locale}
+                    className="items-start"
+                    en={EN_COPY.toolsSpotlight.summary}
+                    zh={ZH_COPY.toolsSpotlight.summary}
+                  />
+                </p>
+
+                <div className="col-span-2 mt-3 flex flex-wrap items-center gap-2">
+                  {FEATURED_TOOLS.map((tool) => (
+                    <a
+                      key={tool.path}
+                      href={buildToolsUrl(tool.path, locale)}
+                      className="inline-flex h-9 grow items-center justify-center border-2 border-ink bg-mist-panel px-1.5 text-xs font-bold text-ink no-underline transition-colors hover:bg-mint/55 sm:h-8 sm:grow-0 sm:px-3"
+                    >
+                      <StableText locale={locale} className="place-items-center whitespace-nowrap" en={tool.en} zh={tool.zh} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="shrink-0 sm:self-center">
+              <a
+                href={buildToolsUrl('/', locale)}
+                data-testid="tools-all-cta"
+                className="neo-btn inline-flex h-[42px] w-full items-center justify-center gap-2 bg-mint px-4 text-sm font-extrabold text-ink no-underline hover:bg-mint-hover"
+              >
+                <StableText
+                  locale={locale}
+                  className="inline-grid place-items-center whitespace-nowrap"
+                  en={EN_COPY.toolsSpotlight.allToolsButton}
+                  zh={ZH_COPY.toolsSpotlight.allToolsButton}
+                />
+                <ArrowRightIcon className="h-4 w-4 shrink-0" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Block 3: 3-Column Capability Cartridge Cards */}
         <section
           aria-label={copy.capabilities.regionLabel}
           className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-3"
