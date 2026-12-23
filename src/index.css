@@ -8,13 +8,17 @@
   --color-sky: #7dd3fc;
   --color-tangerine: #ffb067;
   --color-lavender: #c4b5fd;
+  --color-mint-soft: #e2f8f0;
+  --color-rose-soft: #fee2e2;
   --color-ink: #111111;
   --color-ink-muted: #4b524d;
   --color-ink-subtle: #6e7570;
 
   --font-sans:
-    'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui,
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    'Inter', 'PingFang SC', 'PingFang TC', 'Hiragino Sans', 'Apple SD Gothic Neo',
+    'Noto Sans SC', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Arabic',
+    'Noto Sans Devanagari', 'Microsoft YaHei', 'Malgun Gothic', system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono:
     'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono',
     monospace;

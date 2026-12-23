@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,6 +17,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://fogapps.com/" />
     <meta property="og:site_name" content="fogapps.com" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Wh1isper — Indie AI &amp; Full-Stack Engineer" />
     <meta
       property="og:description"
@@ -27,27 +28,8 @@
     <meta name="twitter:title" content="Wh1isper — Indie AI &amp; Full-Stack Engineer" />
     <meta
       name="twitter:description"
-      content="Indie AI & full-stack engineer in Shenzhen. Code on GitHub, inquiries at hi@fogapps.com."
+      content="Indie AI &amp; full-stack engineer in Shenzhen. Code on GitHub, inquiries at hi@fogapps.com."
     />
-
-    <script>
-      (function () {
-        try {
-          var params = new URLSearchParams(window.location.search);
-          var q = (params.get('lang') || '').trim().toLowerCase();
-          var stored = window.localStorage.getItem('fogapps:lang');
-          var lang = null;
-          if (q === 'zh' || q.startsWith('zh-')) lang = 'zh';
-          else if (q === 'en' || q.startsWith('en-')) lang = 'en';
-          else if (stored === 'zh' || stored === 'en') lang = stored;
-          else {
-            var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-            lang = nav.toLowerCase().startsWith('zh') ? 'zh' : 'en';
-          }
-          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-        } catch (_) {}
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

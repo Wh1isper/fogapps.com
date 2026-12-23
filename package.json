@@ -12,20 +12,25 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "verify": "pnpm typecheck && pnpm build"
+    "test": "vitest run",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "verify": "pnpm typecheck && pnpm test && pnpm build && pnpm verify:dist"
   },
   "dependencies": {
+    "@radix-ui/react-select": "^2.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.0",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3",
     "vite": "^7.3.0",
+    "vitest": "^5.1.2",
     "wrangler": "^4.56.0"
   }
 }

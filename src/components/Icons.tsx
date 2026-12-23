@@ -173,6 +173,75 @@ export function PixelToolboxIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** 14x14 crisp pixel globe icon for the language switcher (no flags) */
+export function PixelGlobeIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 14 14" shapeRendering="crispEdges" aria-hidden="true" {...props}>
+      {/* Outer circular pixel ring */}
+      <rect x="4" y="1" width="6" height="1" fill="currentColor" />
+      <rect x="2" y="2" width="2" height="1" fill="currentColor" />
+      <rect x="10" y="2" width="2" height="1" fill="currentColor" />
+      <rect x="1" y="3" width="1" height="8" fill="currentColor" />
+      <rect x="12" y="3" width="1" height="8" fill="currentColor" />
+      <rect x="2" y="11" width="2" height="1" fill="currentColor" />
+      <rect x="10" y="11" width="2" height="1" fill="currentColor" />
+      <rect x="4" y="12" width="6" height="1" fill="currentColor" />
+      {/* Equator & latitude lines */}
+      <rect x="2" y="6" width="10" height="1" fill="currentColor" />
+      <rect x="3" y="3" width="8" height="1" fill="currentColor" />
+      <rect x="3" y="10" width="8" height="1" fill="currentColor" />
+      {/* Meridians */}
+      <rect x="6" y="2" width="2" height="10" fill="currentColor" opacity="0.2" />
+      <rect x="4" y="3" width="1" height="8" fill="currentColor" />
+      <rect x="9" y="3" width="1" height="8" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** 10x10 crisp pixel chevron-down */
+export function PixelChevronDownIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 10 10" shapeRendering="crispEdges" aria-hidden="true" {...props}>
+      <rect x="1" y="3" width="2" height="1" fill="currentColor" />
+      <rect x="7" y="3" width="2" height="1" fill="currentColor" />
+      <rect x="2" y="4" width="2" height="1" fill="currentColor" />
+      <rect x="6" y="4" width="2" height="1" fill="currentColor" />
+      <rect x="3" y="5" width="4" height="1" fill="currentColor" />
+      <rect x="4" y="6" width="2" height="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** 10x10 crisp pixel chevron-up */
+export function PixelChevronUpIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 10 10" shapeRendering="crispEdges" aria-hidden="true" {...props}>
+      <rect x="4" y="3" width="2" height="1" fill="currentColor" />
+      <rect x="3" y="4" width="4" height="1" fill="currentColor" />
+      <rect x="2" y="5" width="2" height="1" fill="currentColor" />
+      <rect x="6" y="5" width="2" height="1" fill="currentColor" />
+      <rect x="1" y="6" width="2" height="1" fill="currentColor" />
+      <rect x="7" y="6" width="2" height="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** 10x10 crisp pixel check mark */
+export function PixelCheckIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 10 10" shapeRendering="crispEdges" aria-hidden="true" {...props}>
+      <rect x="8" y="2" width="1" height="2" fill="currentColor" />
+      <rect x="7" y="3" width="1" height="2" fill="currentColor" />
+      <rect x="6" y="4" width="1" height="2" fill="currentColor" />
+      <rect x="5" y="5" width="1" height="2" fill="currentColor" />
+      <rect x="4" y="6" width="1" height="2" fill="currentColor" />
+      <rect x="3" y="7" width="1" height="1" fill="currentColor" />
+      <rect x="2" y="6" width="1" height="1" fill="currentColor" />
+      <rect x="1" y="5" width="1" height="1" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function MailIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
