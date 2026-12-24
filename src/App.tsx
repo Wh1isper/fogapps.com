@@ -25,6 +25,7 @@ import {
   LINKEDIN_URL,
   TOOLS_DOMAIN_DISPLAY,
   TOOLS_ORIGIN,
+  X_URL,
   type CapabilityId,
 } from './i18n/content';
 import { loadMessages } from './i18n/loader';
@@ -694,7 +695,7 @@ export default function App({
             <span className="whitespace-nowrap">{messages.footer.note}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-x-4">
             <a
               href={CONTACT_EMAIL_HREF}
               lang="en"
@@ -722,16 +723,29 @@ export default function App({
             >
               GitHub
             </a>
-            <a
-              href={LINKEDIN_URL}
-              lang="en"
-              dir="ltr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink-muted underline-offset-4 hover:text-ink hover:underline"
-            >
-              LinkedIn
-            </a>
+            <span className="inline-flex items-center gap-x-2.5 sm:gap-x-4">
+              <a
+                href={LINKEDIN_URL}
+                lang="en"
+                dir="ltr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={X_URL}
+                aria-label="X (@wh1isper_)"
+                lang="en"
+                dir="ltr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="-mx-1.5 -my-1 inline-flex items-center px-1.5 py-1 text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+              >
+                X
+              </a>
+            </span>
           </div>
         </div>
       </footer>

@@ -76,9 +76,14 @@ describe('fogapps.com 16-locale static SEO HTML, hreflang, sitemap, and robots',
     const arLinkedinIdx = arHtml.indexOf(
       'href="https://www.linkedin.com/in/zhongsheng-ji-07aa432a6/" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer"',
     );
+    const arXIdx = arHtml.indexOf(
+      'href="https://x.com/wh1isper_" aria-label="X (@wh1isper_)" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer"',
+    );
     expect(arHtml.indexOf('href="https://blog.wh1isper.top/"')).toBeLessThan(arGithubIdx);
     expect(arLinkedinIdx).toBeGreaterThan(arGithubIdx);
+    expect(arXIdx).toBeGreaterThan(arLinkedinIdx);
     expect(arHtml).toContain('>LinkedIn</a>');
+    expect(arHtml).toContain('>X</a>');
 
     const enHtml = renderRouteHtml(TEMPLATE_HTML, 'en');
     expect(enHtml).toContain('<html lang="en" dir="ltr">');

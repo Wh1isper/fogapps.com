@@ -121,19 +121,26 @@ for (const loc of LOCALES) {
   seenTitles.add(title);
   seenDescriptions.add(desc);
 
-  // Crawl-friendly blog (before GitHub) and LinkedIn (after GitHub) footer links
+  // Crawl-friendly blog (before GitHub), LinkedIn, and X (after GitHub) footer links
   const blogLinkNeedle =
     'href="https://blog.wh1isper.top/" hreflang="zh-Hans" target="_blank" rel="noopener noreferrer"';
   const linkedinLinkNeedle =
     'href="https://www.linkedin.com/in/zhongsheng-ji-07aa432a6/" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer"';
+  const xLinkNeedle =
+    'href="https://x.com/wh1isper_" aria-label="X (@wh1isper_)" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer"';
   const blogIdx = html.indexOf(blogLinkNeedle);
   const footerGithubIdx = html.lastIndexOf('href="https://github.com/Wh1isper"');
   const linkedinIdx = html.indexOf(linkedinLinkNeedle);
+  const xIdx = html.indexOf(xLinkNeedle);
   assert.ok(blogIdx !== -1, `dist/${filename} missing crawlable zh-Hans blog link`);
   assert.ok(linkedinIdx !== -1, `dist/${filename} missing crawlable LinkedIn link`);
+  assert.ok(xIdx !== -1, `dist/${filename} missing crawlable X link`);
   assert.ok(
-    footerGithubIdx !== -1 && blogIdx < footerGithubIdx && footerGithubIdx < linkedinIdx,
-    `dist/${filename} footer links must follow Blog -> GitHub -> LinkedIn order`,
+    footerGithubIdx !== -1 &&
+      blogIdx < footerGithubIdx &&
+      footerGithubIdx < linkedinIdx &&
+      linkedinIdx < xIdx,
+    `dist/${filename} footer links must follow Blog -> GitHub -> LinkedIn -> X order`,
   );
 
   if (loc.id === 'en') {

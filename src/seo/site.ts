@@ -11,6 +11,7 @@ import {
   LINKEDIN_URL,
   TOOLS_DOMAIN_DISPLAY,
   TOOLS_ORIGIN,
+  X_URL,
 } from '../i18n/content';
 import {
   SUPPORTED_LOCALES,
@@ -144,7 +145,7 @@ export function renderStaticFallbackHtml(locale: LocaleId): string {
     <div class="mx-auto flex max-w-[960px] flex-col gap-3 px-5 font-mono text-xs text-ink-subtle sm:px-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div><span lang="en" dir="ltr" class="font-bold text-ink">Wh1isper · ${escapeHtml(DOMAIN_DISPLAY)}</span> / ${escapeHtml(msg.footer.note)}</div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1"><a href="${escapeHtml(CONTACT_EMAIL_HREF)}" lang="en" dir="ltr" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">${escapeHtml(CONTACT_EMAIL)}</a><a href="${escapeHtml(BLOG_URL)}" hreflang="zh-Hans" target="_blank" rel="noopener noreferrer" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">${escapeHtml(msg.footer.blogLink)}</a><a href="${escapeHtml(GITHUB_URL)}" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">GitHub</a><a href="${escapeHtml(LINKEDIN_URL)}" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">LinkedIn</a></div>
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-x-4"><a href="${escapeHtml(CONTACT_EMAIL_HREF)}" lang="en" dir="ltr" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">${escapeHtml(CONTACT_EMAIL)}</a><a href="${escapeHtml(BLOG_URL)}" hreflang="zh-Hans" target="_blank" rel="noopener noreferrer" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">${escapeHtml(msg.footer.blogLink)}</a><a href="${escapeHtml(GITHUB_URL)}" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">GitHub</a><span class="inline-flex items-center gap-x-2.5 sm:gap-x-4"><a href="${escapeHtml(LINKEDIN_URL)}" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">LinkedIn</a><a href="${escapeHtml(X_URL)}" aria-label="X (@wh1isper_)" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer" class="-mx-1.5 -my-1 inline-flex items-center px-1.5 py-1 text-ink-muted underline-offset-4 hover:text-ink hover:underline">X</a></span></div>
       </div>
       <nav aria-label="${escapeHtml(msg.nav.languageLabel)}" class="flex flex-wrap gap-x-3 gap-y-1 font-sans text-[11px]">${localeLinksHtml}</nav>
     </div>
