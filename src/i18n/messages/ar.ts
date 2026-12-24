@@ -69,6 +69,7 @@ const ar: Messages = {
   },
   footer: {
     note: 'شنتشن · UTC+8',
+    blogLink: 'المدونة',
   },
 };
 

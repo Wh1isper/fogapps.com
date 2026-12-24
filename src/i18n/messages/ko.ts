@@ -69,6 +69,7 @@ const ko: Messages = {
   },
   footer: {
     note: '선전 · UTC+8',
+    blogLink: '블로그',
   },
 };
 

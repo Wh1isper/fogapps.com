@@ -33,8 +33,19 @@ const EXACT_COGNATE_ALLOWLIST = new Set<string>([
 
 // Narrow per-locale cognates for legitimate loanwords (never full sentences).
 const LOCALE_COGNATE_ALLOWLIST: Partial<Record<LocaleId, readonly string[]>> = {
-  de: ['nav.toolsLink', 'toolsSpotlight.featured.tokenizer', 'capabilities.items.web.title'],
-  id: ['toolsSpotlight.featured.data', 'toolsSpotlight.featured.tokenizer'],
+  de: [
+    'nav.toolsLink',
+    'toolsSpotlight.featured.tokenizer',
+    'capabilities.items.web.title',
+    'footer.blogLink',
+  ],
+  es: ['footer.blogLink'],
+  fr: ['footer.blogLink'],
+  'pt-br': ['footer.blogLink'],
+  it: ['footer.blogLink'],
+  id: ['toolsSpotlight.featured.data', 'toolsSpotlight.featured.tokenizer', 'footer.blogLink'],
+  vi: ['footer.blogLink'],
+  tr: ['footer.blogLink'],
 };
 
 const SCRIPT_PATTERNS: Partial<Record<LocaleId, RegExp>> = {

@@ -69,6 +69,7 @@ const ru: Messages = {
   },
   footer: {
     note: 'Шэньчжэнь · UTC+8',
+    blogLink: 'Блог',
   },
 };
 

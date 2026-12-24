@@ -69,6 +69,7 @@ const tr: Messages = {
   },
   footer: {
     note: 'Shenzhen · UTC+8',
+    blogLink: 'Blog',
   },
 };
 

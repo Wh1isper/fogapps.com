@@ -1,6 +1,8 @@
 export const CONTACT_EMAIL = 'hi@fogapps.com';
 export const CONTACT_EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
+export const BLOG_URL = 'https://blog.wh1isper.top/';
 export const GITHUB_URL = 'https://github.com/Wh1isper';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/zhongsheng-ji-07aa432a6/';
 export const DOMAIN_DISPLAY = 'fogapps.com';
 export const SITE_ORIGIN = 'https://fogapps.com';
 export const TOOLS_ORIGIN = 'https://tools.fogapps.com';

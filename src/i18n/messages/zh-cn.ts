@@ -66,6 +66,7 @@ const zhCn: Messages = {
   },
   footer: {
     note: '深圳 · UTC+8',
+    blogLink: '博客',
   },
 };
 

@@ -69,6 +69,7 @@ const hi: Messages = {
   },
   footer: {
     note: 'शेन्ज़ेन · UTC+8',
+    blogLink: 'ब्लॉग',
   },
 };
 

@@ -69,6 +69,7 @@ const vi: Messages = {
   },
   footer: {
     note: 'Thâm Quyến · UTC+8',
+    blogLink: 'Blog',
   },
 };
 

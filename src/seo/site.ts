@@ -1,5 +1,6 @@
 import { ALL_MESSAGES } from '../i18n/all-messages';
 import {
+  BLOG_URL,
   CAMUS_QUOTE,
   CAPABILITY_ITEMS,
   CONTACT_EMAIL,
@@ -7,6 +8,7 @@ import {
   DOMAIN_DISPLAY,
   FEATURED_TOOLS,
   GITHUB_URL,
+  LINKEDIN_URL,
   TOOLS_DOMAIN_DISPLAY,
   TOOLS_ORIGIN,
 } from '../i18n/content';
@@ -142,7 +144,7 @@ export function renderStaticFallbackHtml(locale: LocaleId): string {
     <div class="mx-auto flex max-w-[960px] flex-col gap-3 px-5 font-mono text-xs text-ink-subtle sm:px-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div><span lang="en" dir="ltr" class="font-bold text-ink">Wh1isper · ${escapeHtml(DOMAIN_DISPLAY)}</span> / ${escapeHtml(msg.footer.note)}</div>
-        <div lang="en" dir="ltr" class="flex items-center gap-4"><a href="${escapeHtml(CONTACT_EMAIL_HREF)}" class="text-ink-muted">${escapeHtml(CONTACT_EMAIL)}</a><a href="${escapeHtml(GITHUB_URL)}" class="text-ink-muted">GitHub</a></div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1"><a href="${escapeHtml(CONTACT_EMAIL_HREF)}" lang="en" dir="ltr" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">${escapeHtml(CONTACT_EMAIL)}</a><a href="${escapeHtml(BLOG_URL)}" hreflang="zh-Hans" target="_blank" rel="noopener noreferrer" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">${escapeHtml(msg.footer.blogLink)}</a><a href="${escapeHtml(GITHUB_URL)}" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">GitHub</a><a href="${escapeHtml(LINKEDIN_URL)}" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer" class="text-ink-muted underline-offset-4 hover:text-ink hover:underline">LinkedIn</a></div>
       </div>
       <nav aria-label="${escapeHtml(msg.nav.languageLabel)}" class="flex flex-wrap gap-x-3 gap-y-1 font-sans text-[11px]">${localeLinksHtml}</nav>
     </div>

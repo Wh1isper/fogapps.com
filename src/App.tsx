@@ -14,6 +14,7 @@ import {
 } from './components/Icons';
 import { LanguageSwitcher, type LanguageChoice } from './components/LanguageSwitcher';
 import {
+  BLOG_URL,
   CAMUS_QUOTE,
   CAPABILITY_ITEMS,
   CONTACT_EMAIL,
@@ -21,6 +22,7 @@ import {
   DOMAIN_DISPLAY,
   FEATURED_TOOLS,
   GITHUB_URL,
+  LINKEDIN_URL,
   TOOLS_DOMAIN_DISPLAY,
   TOOLS_ORIGIN,
   type CapabilityId,
@@ -692,20 +694,43 @@ export default function App({
             <span className="whitespace-nowrap">{messages.footer.note}</span>
           </div>
 
-          <div lang="en" dir="ltr" className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a
               href={CONTACT_EMAIL_HREF}
+              lang="en"
+              dir="ltr"
               className="text-ink-muted underline-offset-4 hover:text-ink hover:underline"
             >
               {CONTACT_EMAIL}
             </a>
             <a
+              href={BLOG_URL}
+              hrefLang="zh-Hans"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              {messages.footer.blogLink}
+            </a>
+            <a
               href={GITHUB_URL}
+              lang="en"
+              dir="ltr"
               target="_blank"
               rel="noopener noreferrer"
               className="text-ink-muted underline-offset-4 hover:text-ink hover:underline"
             >
               GitHub
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              lang="en"
+              dir="ltr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              LinkedIn
             </a>
           </div>
         </div>

@@ -68,11 +68,26 @@ describe('fogapps.com 16-locale static SEO HTML, hreflang, sitemap, and robots',
     expect(arHtml).toContain('<link rel="modulepreload" crossorigin href="/assets/ar-test1234.js" />');
     expect(arHtml).toContain(ALL_MESSAGES.ar.hero.headlineLine1);
     expect(arHtml).toContain('href="https://tools.fogapps.com/ar/data"');
+    expect(arHtml).toContain(
+      `href="https://blog.wh1isper.top/" hreflang="zh-Hans" target="_blank" rel="noopener noreferrer"`,
+    );
+    expect(arHtml).toContain(`>${ALL_MESSAGES.ar.footer.blogLink}</a>`);
+    const arGithubIdx = arHtml.lastIndexOf('href="https://github.com/Wh1isper"');
+    const arLinkedinIdx = arHtml.indexOf(
+      'href="https://www.linkedin.com/in/zhongsheng-ji-07aa432a6/" lang="en" dir="ltr" target="_blank" rel="noopener noreferrer"',
+    );
+    expect(arHtml.indexOf('href="https://blog.wh1isper.top/"')).toBeLessThan(arGithubIdx);
+    expect(arLinkedinIdx).toBeGreaterThan(arGithubIdx);
+    expect(arHtml).toContain('>LinkedIn</a>');
 
     const enHtml = renderRouteHtml(TEMPLATE_HTML, 'en');
     expect(enHtml).toContain('<html lang="en" dir="ltr">');
     expect(enHtml).toContain('<link rel="canonical" href="https://fogapps.com/" />');
     expect(enHtml).toContain('href="https://tools.fogapps.com/"');
+    expect(enHtml).toContain(
+      `href="https://blog.wh1isper.top/" hreflang="zh-Hans" target="_blank" rel="noopener noreferrer"`,
+    );
+    expect(enHtml).toContain(`>${ALL_MESSAGES.en.footer.blogLink}</a>`);
     expect(enHtml).not.toContain('?lang=');
 
     const notFoundHtml = renderNotFoundHtml(TEMPLATE_HTML);

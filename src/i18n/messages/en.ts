@@ -53,6 +53,7 @@ export interface Messages {
   };
   footer: {
     note: string;
+    blogLink: string;
   };
 }
 
@@ -125,6 +126,7 @@ const en: Messages = {
   },
   footer: {
     note: 'Shenzhen · UTC+8',
+    blogLink: 'Blog',
   },
 };
 

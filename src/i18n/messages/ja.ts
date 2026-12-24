@@ -69,6 +69,7 @@ const ja: Messages = {
   },
   footer: {
     note: '深圳 · UTC+8',
+    blogLink: 'ブログ',
   },
 };
 
